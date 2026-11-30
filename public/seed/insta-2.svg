@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600"><rect width="600" height="600" fill="#FFD3CE"/>
+    <path d="M518.819778665238,310 Q518.819778665238,310 474.339033152309,374.92914381969 Q429.85828763938,439.85828763938 364.92914381969,458.41885099313714 Q300,476.97941434689426 220.67579423567676,472.8139129377704 Q141.35158847135352,468.64841152864653 138.3935887373231,389.32420576432327 Q135.43558900329268,310 151.65087427650312,243.9330797748568 Q167.86615954971356,177.8661595497136 233.93307977485676,135.4598433890512 Q299.99999999999994,93.05352722838882 354.6455344275471,146.88122918664723 Q409.2910688550943,200.70893114490565 464.05542376016615,255.35446557245282Z" fill="#fff"/><path transform="translate(90 90)" d="M0 -26 C 4.68 -4.68 4.68 -4.68 26 0 C 4.68 4.68 4.68 4.68 0 26 C -4.68 4.68 -4.68 4.68 -26 0 C -4.68 -4.68 -4.68 -4.68 0 -26Z" fill="#DB2429"/><path transform="translate(520 520) scale(2)" d="M0 8 C -14 -6 -6 -20 0 -10 C 6 -20 14 -6 0 8Z" fill="#DB2429"/>
+    <g transform="translate(300 320) scale(.62) rotate(-14)"><g>
+    <path d="M-120 -300 L120 -300 L104 180 Q100 200 80 200 L-80 200 Q-100 200 -104 180Z" fill="#DB2429"/>
+    <rect x="-125" y="-318" width="250" height="26" rx="6" fill="#DB2429" opacity=".85"/>
+    <path d="M-92 -280 L-70 -280 L-78 180 L-92 180Z" fill="#fff" opacity=".25"/>
+    <rect x="-78" y="196" width="156" height="70" rx="20" fill="#A8141A"/>
+    <g>
+    <rect x="-84" y="-210" width="168" height="159.6" rx="20.16" fill="#FFF9F1"/>
+    <text x="0" y="-176.4" text-anchor="middle" font-family="'Bricolage Grotesque','Plus Jakarta Sans',Poppins,Arial,sans-serif" font-size="12.6" font-weight="600" letter-spacing="2" fill="#DB2429">LOVELY GIRL</text>
+    <path transform="translate(0 -149.52) scale(1.176)" d="M0 8 C -14 -6 -6 -20 0 -10 C 6 -20 14 -6 0 8Z" fill="#DB2429"/>
+    <text x="0" y="-115.91999999999999" text-anchor="middle" font-family="'Bricolage Grotesque','Plus Jakarta Sans',Poppins,Arial,sans-serif" font-size="26.88" font-weight="800" fill="#DB2429">Bubble</text>
+    <text x="0" y="-89.04" text-anchor="middle" font-family="'Bricolage Grotesque','Plus Jakarta Sans',Poppins,Arial,sans-serif" font-size="26.88" font-weight="800" fill="#DB2429">Crush</text>
+    <text x="0" y="-65.52000000000001" text-anchor="middle" font-family="'Bricolage Grotesque','Plus Jakarta Sans',Poppins,Arial,sans-serif" font-size="10.92" font-weight="500" fill="#DB2429" opacity=".8">gel cleanser · 150 ml</text>
+  </g>
+  </g></g></svg>

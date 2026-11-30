@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000"><rect width="800" height="1000" fill="#FFF4DE"/>
+    <path d="M633.0382124287594,520 Q633.0382124287594,520 624.9847931481445,628.4656869337648 Q616.9313738675296,736.9313738675296 508.4656869337648,780.4306999134552 Q400,823.9300259593808 317.2726071970631,754.6924057826272 Q234.54521439412622,685.4547856058738 152.24934669005563,602.727392802937 Q69.95347898598504,520 138.8152722879487,423.8385327949562 Q207.67706558991233,327.6770655899124 303.8385327949561,297.19020996832364 Q399.99999999999994,266.70335434673484 518.886430553412,274.46524661995534 Q637.772861106824,282.22713889317583 635.4055367677918,401.1135694465879Z" fill="#FFE8BC"/>
+    <path transform="translate(150 180)" d="M0 -34 C 6.12 -6.12 6.12 -6.12 34 0 C 6.12 6.12 6.12 6.12 0 34 C -6.12 6.12 -6.12 6.12 -34 0 C -6.12 -6.12 -6.12 -6.12 0 -34Z" fill="#DB2429"/><path transform="translate(660 820)" d="M0 -22 C 3.96 -3.96 3.96 -3.96 22 0 C 3.96 3.96 3.96 3.96 0 22 C -3.96 3.96 -3.96 3.96 -22 0 C -3.96 -3.96 -3.96 -3.96 0 -22Z" fill="#E8A93A"/><path transform="translate(650 200) scale(2.4)" d="M0 8 C -14 -6 -6 -20 0 -10 C 6 -20 14 -6 0 8Z" fill="#DB2429"/>
+    <circle cx="164.8" cy="820" r="19.2" fill="#fff"/><circle cx="152.4" cy="841.477430013854" r="19.2" fill="#fff"/><circle cx="127.60000000000001" cy="841.4774300138541" r="19.2" fill="#fff"/><circle cx="115.2" cy="820" r="19.2" fill="#fff"/><circle cx="127.6" cy="798.522569986146" r="19.2" fill="#fff"/><circle cx="152.4" cy="798.522569986146" r="19.2" fill="#fff"/><circle cx="140" cy="820" r="15.2" fill="#E8A93A"/>
+    <ellipse cx="400" cy="800" rx="200" ry="24" fill="#2B1D1C" opacity=".08"/>
+    <g transform="translate(400 545)"><g>
+    <rect x="-46" y="-330" width="92" height="90" rx="18" fill="#E8A93A"/>
+    <rect x="-34" y="-250" width="68" height="40" fill="#E8A93A" opacity=".85"/>
+    <path d="M-120 -150 Q-120 -215 -40 -215 L40 -215 Q120 -215 120 -150 L120 200 Q120 240 80 240 L-80 240 Q-120 240 -120 200Z" fill="#FFE0A8"/>
+    <path d="M-92 -140 Q-92 -180 -60 -186 L-60 200 L-92 200Z" fill="#fff" opacity=".28"/>
+    <g>
+    <rect x="-88" y="-90" width="176" height="167.2" rx="21.119999999999997" fill="#FFF9F1"/>
+    <text x="0" y="-54.8" text-anchor="middle" font-family="'Bricolage Grotesque','Plus Jakarta Sans',Poppins,Arial,sans-serif" font-size="13.2" font-weight="600" letter-spacing="2" fill="#A5661A">LOVELY GIRL</text>
+    <path transform="translate(0 -26.64) scale(1.232)" d="M0 8 C -14 -6 -6 -20 0 -10 C 6 -20 14 -6 0 8Z" fill="#A5661A"/>
+    <text x="0" y="8.560000000000002" text-anchor="middle" font-family="'Bricolage Grotesque','Plus Jakarta Sans',Poppins,Arial,sans-serif" font-size="28.16" font-weight="800" fill="#A5661A">Fresh</text>
+    <text x="0" y="36.72" text-anchor="middle" font-family="'Bricolage Grotesque','Plus Jakarta Sans',Poppins,Arial,sans-serif" font-size="28.16" font-weight="800" fill="#A5661A">Start</text>
+    <text x="0" y="61.359999999999985" text-anchor="middle" font-family="'Bricolage Grotesque','Plus Jakarta Sans',Poppins,Arial,sans-serif" font-size="11.440000000000001" font-weight="500" fill="#A5661A" opacity=".8">toner · 150 ml</text>
+  </g>
+  </g></g></svg>

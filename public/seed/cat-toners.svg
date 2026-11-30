@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800"><rect width="800" height="800" fill="#FFD3CE"/>
+    <path d="M658,430 Q658,430 632.8718118681761,533.8718118681761 Q607.7436237363522,637.7436237363522 503.8718118681761,639.023227780973 Q400,640.3028318255937 298.96677690917113,636.1846390036258 Q197.93355381834223,632.0664461816577 164.6174189707652,531.0332230908289 Q131.3012841231881,430.00000000000006 189.29078335237017,353.6401412907761 Q247.2802825815522,277.2802825815522 323.64014129077606,201.9914452241176 Q399.99999999999994,126.70260786668297 484.7328078133438,193.6184961199976 Q569.4656156266877,260.5343843733122 613.7328078133439,345.2671921866561Z" fill="#fff"/>
+    <path transform="translate(110 120)" d="M0 -30 C 5.3999999999999995 -5.3999999999999995 5.3999999999999995 -5.3999999999999995 30 0 C 5.3999999999999995 5.3999999999999995 5.3999999999999995 5.3999999999999995 0 30 C -5.3999999999999995 5.3999999999999995 -5.3999999999999995 5.3999999999999995 -30 0 C -5.3999999999999995 -5.3999999999999995 -5.3999999999999995 -5.3999999999999995 0 -30Z" fill="#DB2429"/><path transform="translate(690 140) scale(2.2)" d="M0 8 C -14 -6 -6 -20 0 -10 C 6 -20 14 -6 0 8Z" fill="#DB2429"/><circle cx="702.32" cy="680" r="17.28" fill="#DB2429"/><circle cx="691.16" cy="699.3296870124686" r="17.28" fill="#DB2429"/><circle cx="668.84" cy="699.3296870124686" r="17.28" fill="#DB2429"/><circle cx="657.68" cy="680" r="17.28" fill="#DB2429"/><circle cx="668.84" cy="660.6703129875314" r="17.28" fill="#DB2429"/><circle cx="691.16" cy="660.6703129875314" r="17.28" fill="#DB2429"/><circle cx="680" cy="680" r="13.68" fill="#FFF9F1"/>
+    <ellipse cx="400" cy="690" rx="260" ry="31.2" fill="#2B1D1C" opacity=".08"/>
+    <g transform="translate(240 520) scale(.62) rotate(-8)"><g>
+    <rect x="-46" y="-330" width="92" height="90" rx="18" fill="#6E9B6A"/>
+    <rect x="-34" y="-250" width="68" height="40" fill="#6E9B6A" opacity=".85"/>
+    <path d="M-120 -150 Q-120 -215 -40 -215 L40 -215 Q120 -215 120 -150 L120 200 Q120 240 80 240 L-80 240 Q-120 240 -120 200Z" fill="#CFE3C8"/>
+    <path d="M-92 -140 Q-92 -180 -60 -186 L-60 200 L-92 200Z" fill="#fff" opacity=".28"/>
+    <g>
+    <rect x="-88" y="-90" width="176" height="167.2" rx="21.119999999999997" fill="#FFF9F1"/>
+    <text x="0" y="-54.8" text-anchor="middle" font-family="'Bricolage Grotesque','Plus Jakarta Sans',Poppins,Arial,sans-serif" font-size="13.2" font-weight="600" letter-spacing="2" fill="#3F6B3D">LOVELY GIRL</text>
+    <path transform="translate(0 -26.64) scale(1.232)" d="M0 8 C -14 -6 -6 -20 0 -10 C 6 -20 14 -6 0 8Z" fill="#3F6B3D"/>
+    <text x="0" y="8.560000000000002" text-anchor="middle" font-family="'Bricolage Grotesque','Plus Jakarta Sans',Poppins,Arial,sans-serif" font-size="28.16" font-weight="800" fill="#3F6B3D">Calm</text>
+    <text x="0" y="36.72" text-anchor="middle" font-family="'Bricolage Grotesque','Plus Jakarta Sans',Poppins,Arial,sans-serif" font-size="28.16" font-weight="800" fill="#3F6B3D">Down</text>
+    <text x="0" y="61.359999999999985" text-anchor="middle" font-family="'Bricolage Grotesque','Plus Jakarta Sans',Poppins,Arial,sans-serif" font-size="11.440000000000001" font-weight="500" fill="#3F6B3D" opacity=".8">toner · 200 ml</text>
+  </g>
+  </g></g>
+    <g transform="translate(560 530) scale(.62) rotate(8)"><g>
+    <rect x="-46" y="-330" width="92" height="90" rx="18" fill="#E8A93A"/>
+    <rect x="-34" y="-250" width="68" height="40" fill="#E8A93A" opacity=".85"/>
+    <path d="M-120 -150 Q-120 -215 -40 -215 L40 -215 Q120 -215 120 -150 L120 200 Q120 240 80 240 L-80 240 Q-120 240 -120 200Z" fill="#FFE0A8"/>
+    <path d="M-92 -140 Q-92 -180 -60 -186 L-60 200 L-92 200Z" fill="#fff" opacity=".28"/>
+    <g>
+    <rect x="-88" y="-90" width="176" height="167.2" rx="21.119999999999997" fill="#FFF9F1"/>
+    <text x="0" y="-54.8" text-anchor="middle" font-family="'Bricolage Grotesque','Plus Jakarta Sans',Poppins,Arial,sans-serif" font-size="13.2" font-weight="600" letter-spacing="2" fill="#A5661A">LOVELY GIRL</text>
+    <path transform="translate(0 -26.64) scale(1.232)" d="M0 8 C -14 -6 -6 -20 0 -10 C 6 -20 14 -6 0 8Z" fill="#A5661A"/>
+    <text x="0" y="8.560000000000002" text-anchor="middle" font-family="'Bricolage Grotesque','Plus Jakarta Sans',Poppins,Arial,sans-serif" font-size="28.16" font-weight="800" fill="#A5661A">Fresh</text>
+    <text x="0" y="36.72" text-anchor="middle" font-family="'Bricolage Grotesque','Plus Jakarta Sans',Poppins,Arial,sans-serif" font-size="28.16" font-weight="800" fill="#A5661A">Start</text>
+    <text x="0" y="61.359999999999985" text-anchor="middle" font-family="'Bricolage Grotesque','Plus Jakarta Sans',Poppins,Arial,sans-serif" font-size="11.440000000000001" font-weight="500" fill="#A5661A" opacity=".8">toner · 150 ml</text>
+  </g>
+  </g></g>
+    <g transform="translate(400 500) scale(.74)"><g>
+    <rect x="-46" y="-330" width="92" height="90" rx="18" fill="#DB2429"/>
+    <rect x="-34" y="-250" width="68" height="40" fill="#DB2429" opacity=".85"/>
+    <path d="M-120 -150 Q-120 -215 -40 -215 L40 -215 Q120 -215 120 -150 L120 200 Q120 240 80 240 L-80 240 Q-120 240 -120 200Z" fill="#FFB4A8"/>
+    <path d="M-92 -140 Q-92 -180 -60 -186 L-60 200 L-92 200Z" fill="#fff" opacity=".28"/>
+    <g>
+    <rect x="-88" y="-90" width="176" height="167.2" rx="21.119999999999997" fill="#FFF9F1"/>
+    <text x="0" y="-54.8" text-anchor="middle" font-family="'Bricolage Grotesque','Plus Jakarta Sans',Poppins,Arial,sans-serif" font-size="13.2" font-weight="600" letter-spacing="2" fill="#DB2429">LOVELY GIRL</text>
+    <path transform="translate(0 -26.64) scale(1.232)" d="M0 8 C -14 -6 -6 -20 0 -10 C 6 -20 14 -6 0 8Z" fill="#DB2429"/>
+    <text x="0" y="8.560000000000002" text-anchor="middle" font-family="'Bricolage Grotesque','Plus Jakarta Sans',Poppins,Arial,sans-serif" font-size="28.16" font-weight="800" fill="#DB2429">Glow</text>
+    <text x="0" y="36.72" text-anchor="middle" font-family="'Bricolage Grotesque','Plus Jakarta Sans',Poppins,Arial,sans-serif" font-size="28.16" font-weight="800" fill="#DB2429">Juice</text>
+    <text x="0" y="61.359999999999985" text-anchor="middle" font-family="'Bricolage Grotesque','Plus Jakarta Sans',Poppins,Arial,sans-serif" font-size="11.440000000000001" font-weight="500" fill="#DB2429" opacity=".8">toner · 200 ml</text>
+  </g>
+  </g></g></svg>

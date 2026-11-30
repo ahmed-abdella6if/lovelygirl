@@ -1,0 +1,163 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-brand: #db2429;
+  --color-brand-dark: #a8141a;
+  --color-brand-soft: #ffd3ce;
+  --color-cream: #fff9f1;
+  --color-blush: #ffe7df;
+  --color-peach: #ffe3cf;
+  --color-beige: #f3e6d6;
+  --color-ink: #2b1d1c;
+  --color-ink-soft: #6b5552;
+  --color-line: #f0dfd3;
+
+  --font-display: 'Bricolage Grotesque', 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+
+  --radius-blob: 2rem;
+  --shadow-pop: 0 6px 0 0 #2b1d1c;
+  --shadow-pop-sm: 0 3px 0 0 #2b1d1c;
+  --shadow-soft: 0 18px 40px -18px rgb(219 36 41 / 0.35);
+
+  --animate-marquee: marquee 28s linear infinite;
+  --animate-spin-slow: spin 16s linear infinite;
+  --animate-float: float 6s ease-in-out infinite;
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(4deg); }
+}
+@keyframes shimmer {
+  100% { transform: translateX(100%); }
+}
+
+:root {
+  color-scheme: light;
+}
+html {
+  -webkit-tap-highlight-color: transparent;
+  scroll-behavior: smooth;
+}
+body {
+  @apply bg-cream text-ink antialiased;
+  font-family: var(--font-body);
+}
+html[lang='ar'] body {
+  font-family: 'IBM Plex Sans Arabic', 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+html[lang='ar'] .font-display {
+  font-family: 'Cairo', 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  letter-spacing: 0;
+}
+html[dir='rtl'] .marquee-track {
+  animation-direction: reverse;
+}
+/* flip directional icons in RTL */
+html[dir='rtl'] .rtl-flip {
+  transform: scaleX(-1);
+}
+
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-bold transition-all duration-200 select-none disabled:cursor-not-allowed disabled:opacity-50;
+}
+@utility a-btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50;
+}
+
+@layer components {
+  .btn-primary {
+    @apply btn bg-brand text-cream border-2 border-ink shadow-[var(--shadow-pop-sm)] hover:-translate-y-0.5 hover:shadow-[var(--shadow-pop)] active:translate-y-0.5 active:shadow-none;
+  }
+  .btn-ghost {
+    @apply btn border-2 border-ink bg-cream text-ink hover:bg-blush;
+  }
+  .btn-dark {
+    @apply btn bg-ink text-cream hover:bg-brand;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full border border-ink/15 bg-white/70 px-3 py-1 text-xs font-semibold;
+  }
+  .card {
+    @apply rounded-[1.75rem] bg-white border border-line;
+  }
+  .input {
+    @apply w-full rounded-2xl border-2 border-line bg-white px-4 py-3 text-[15px] outline-none transition placeholder:text-ink-soft/50 focus:border-brand focus:ring-4 focus:ring-brand/10;
+  }
+  .label {
+    @apply mb-1.5 block text-sm font-semibold text-ink;
+  }
+  .skeleton {
+    @apply relative overflow-hidden rounded-2xl bg-beige/70;
+  }
+  .skeleton::after {
+    content: '';
+    @apply absolute inset-0 -translate-x-full;
+    background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.6), transparent);
+    animation: shimmer 1.4s infinite;
+  }
+  .prose-lgc h2 {
+    @apply font-display mt-8 mb-3 text-2xl font-extrabold text-brand;
+  }
+  .prose-lgc p {
+    @apply mb-4 leading-8 text-ink/85;
+  }
+  .prose-lgc ul {
+    @apply mb-4 list-disc space-y-1 ps-6 text-ink/85;
+  }
+  .prose-lgc strong {
+    @apply font-bold text-ink;
+  }
+  .prose-lgc a {
+    @apply font-semibold text-brand underline underline-offset-4;
+  }
+
+  /* admin */
+  .a-card {
+    @apply rounded-2xl border border-slate-200 bg-white;
+  }
+  .a-input {
+    @apply w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/15;
+  }
+  .a-label {
+    @apply mb-1 block text-xs font-semibold tracking-wide text-slate-600 uppercase;
+  }
+  .a-btn-primary {
+    @apply a-btn bg-brand text-white hover:bg-brand-dark;
+  }
+  .a-btn-ghost {
+    @apply a-btn border border-slate-300 bg-white text-slate-700 hover:bg-slate-50;
+  }
+  .a-btn-danger {
+    @apply a-btn border border-red-200 bg-red-50 text-red-700 hover:bg-red-100;
+  }
+  .a-th {
+    @apply px-4 py-3 text-start text-xs font-semibold tracking-wide text-slate-500 uppercase;
+  }
+  .a-td {
+    @apply px-4 py-3 text-sm text-slate-700;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  .no-print { display: none !important; }
+  body { background: #fff; }
+}

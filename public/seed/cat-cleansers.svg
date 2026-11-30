@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800"><rect width="800" height="800" fill="#FFE6D5"/>
+    <path d="M664.7737603868736,430 Q664.7737603868736,430 609.4796081147261,507.09272792128934 Q554.1854558425787,584.1854558425787 477.09272792128934,659.322800050045 Q400,734.4601442575113 316.54786682193003,665.6822053068256 Q233.09573364386003,596.9042663561399 196.1453695956139,513.45213317807 Q159.19500554736777,430.00000000000006 172.51503279759658,322.9175300239127 Q185.83506004782538,215.83506004782544 292.91753002391266,215.2191388298688 Q399.99999999999994,214.60321761191216 495.4226607508584,226.87894805509754 Q590.845321501717,239.15467849828292 627.8095409442953,334.57733924914146Z" fill="#fff"/>
+    <path transform="translate(110 120)" d="M0 -30 C 5.3999999999999995 -5.3999999999999995 5.3999999999999995 -5.3999999999999995 30 0 C 5.3999999999999995 5.3999999999999995 5.3999999999999995 5.3999999999999995 0 30 C -5.3999999999999995 5.3999999999999995 -5.3999999999999995 5.3999999999999995 -30 0 C -5.3999999999999995 -5.3999999999999995 -5.3999999999999995 -5.3999999999999995 0 -30Z" fill="#DB2429"/><path transform="translate(690 140) scale(2.2)" d="M0 8 C -14 -6 -6 -20 0 -10 C 6 -20 14 -6 0 8Z" fill="#DB2429"/><circle cx="702.32" cy="680" r="17.28" fill="#DB2429"/><circle cx="691.16" cy="699.3296870124686" r="17.28" fill="#DB2429"/><circle cx="668.84" cy="699.3296870124686" r="17.28" fill="#DB2429"/><circle cx="657.68" cy="680" r="17.28" fill="#DB2429"/><circle cx="668.84" cy="660.6703129875314" r="17.28" fill="#DB2429"/><circle cx="691.16" cy="660.6703129875314" r="17.28" fill="#DB2429"/><circle cx="680" cy="680" r="13.68" fill="#FFF9F1"/>
+    <ellipse cx="400" cy="690" rx="260" ry="31.2" fill="#2B1D1C" opacity=".08"/>
+    <g transform="translate(240 520) scale(.62) rotate(-8)"><g>
+    <path d="M-120 -300 L120 -300 L104 180 Q100 200 80 200 L-80 200 Q-100 200 -104 180Z" fill="#FFF1E2"/>
+    <rect x="-125" y="-318" width="250" height="26" rx="6" fill="#FFF1E2" opacity=".85"/>
+    <path d="M-92 -280 L-70 -280 L-78 180 L-92 180Z" fill="#fff" opacity=".25"/>
+    <rect x="-78" y="196" width="156" height="70" rx="20" fill="#DB2429"/>
+    <g>
+    <rect x="-84" y="-210" width="168" height="159.6" rx="20.16" fill="#DB2429"/>
+    <text x="0" y="-176.4" text-anchor="middle" font-family="'Bricolage Grotesque','Plus Jakarta Sans',Poppins,Arial,sans-serif" font-size="12.6" font-weight="600" letter-spacing="2" fill="#FFF9F1">LOVELY GIRL</text>
+    <path transform="translate(0 -149.52) scale(1.176)" d="M0 8 C -14 -6 -6 -20 0 -10 C 6 -20 14 -6 0 8Z" fill="#FFF9F1"/>
+    <text x="0" y="-115.91999999999999" text-anchor="middle" font-family="'Bricolage Grotesque','Plus Jakarta Sans',Poppins,Arial,sans-serif" font-size="26.88" font-weight="800" fill="#FFF9F1">Milky</text>
+    <text x="0" y="-89.04" text-anchor="middle" font-family="'Bricolage Grotesque','Plus Jakarta Sans',Poppins,Arial,sans-serif" font-size="26.88" font-weight="800" fill="#FFF9F1">Hug</text>
+    <text x="0" y="-65.52000000000001" text-anchor="middle" font-family="'Bricolage Grotesque','Plus Jakarta Sans',Poppins,Arial,sans-serif" font-size="10.92" font-weight="500" fill="#FFF9F1" opacity=".8">cream cleanser · 150 ml</text>
+  </g>
+  </g></g>
+    <g transform="translate(560 530) scale(.62) rotate(8)"><g>
+    <path d="M-120 -300 L120 -300 L104 180 Q100 200 80 200 L-80 200 Q-100 200 -104 180Z" fill="#E7CDB8"/>
+    <rect x="-125" y="-318" width="250" height="26" rx="6" fill="#E7CDB8" opacity=".85"/>
+    <path d="M-92 -280 L-70 -280 L-78 180 L-92 180Z" fill="#fff" opacity=".25"/>
+    <rect x="-78" y="196" width="156" height="70" rx="20" fill="#8A5A44"/>
+    <g>
+    <rect x="-84" y="-210" width="168" height="159.6" rx="20.16" fill="#FFF9F1"/>
+    <text x="0" y="-176.4" text-anchor="middle" font-family="'Bricolage Grotesque','Plus Jakarta Sans',Poppins,Arial,sans-serif" font-size="12.6" font-weight="600" letter-spacing="2" fill="#8A5A44">LOVELY GIRL</text>
+    <path transform="translate(0 -149.52) scale(1.176)" d="M0 8 C -14 -6 -6 -20 0 -10 C 6 -20 14 -6 0 8Z" fill="#8A5A44"/>
+    <text x="0" y="-115.91999999999999" text-anchor="middle" font-family="'Bricolage Grotesque','Plus Jakarta Sans',Poppins,Arial,sans-serif" font-size="26.88" font-weight="800" fill="#8A5A44">Pore</text>
+    <text x="0" y="-89.04" text-anchor="middle" font-family="'Bricolage Grotesque','Plus Jakarta Sans',Poppins,Arial,sans-serif" font-size="26.88" font-weight="800" fill="#8A5A44">Pop</text>
+    <text x="0" y="-65.52000000000001" text-anchor="middle" font-family="'Bricolage Grotesque','Plus Jakarta Sans',Poppins,Arial,sans-serif" font-size="10.92" font-weight="500" fill="#8A5A44" opacity=".8">foam cleanser · 120 ml</text>
+  </g>
+  </g></g>
+    <g transform="translate(400 500) scale(.74)"><g>
+    <path d="M-120 -300 L120 -300 L104 180 Q100 200 80 200 L-80 200 Q-100 200 -104 180Z" fill="#DB2429"/>
+    <rect x="-125" y="-318" width="250" height="26" rx="6" fill="#DB2429" opacity=".85"/>
+    <path d="M-92 -280 L-70 -280 L-78 180 L-92 180Z" fill="#fff" opacity=".25"/>
+    <rect x="-78" y="196" width="156" height="70" rx="20" fill="#A8141A"/>
+    <g>
+    <rect x="-84" y="-210" width="168" height="159.6" rx="20.16" fill="#FFF9F1"/>
+    <text x="0" y="-176.4" text-anchor="middle" font-family="'Bricolage Grotesque','Plus Jakarta Sans',Poppins,Arial,sans-serif" font-size="12.6" font-weight="600" letter-spacing="2" fill="#DB2429">LOVELY GIRL</text>
+    <path transform="translate(0 -149.52) scale(1.176)" d="M0 8 C -14 -6 -6 -20 0 -10 C 6 -20 14 -6 0 8Z" fill="#DB2429"/>
+    <text x="0" y="-115.91999999999999" text-anchor="middle" font-family="'Bricolage Grotesque','Plus Jakarta Sans',Poppins,Arial,sans-serif" font-size="26.88" font-weight="800" fill="#DB2429">Bubble</text>
+    <text x="0" y="-89.04" text-anchor="middle" font-family="'Bricolage Grotesque','Plus Jakarta Sans',Poppins,Arial,sans-serif" font-size="26.88" font-weight="800" fill="#DB2429">Crush</text>
+    <text x="0" y="-65.52000000000001" text-anchor="middle" font-family="'Bricolage Grotesque','Plus Jakarta Sans',Poppins,Arial,sans-serif" font-size="10.92" font-weight="500" fill="#DB2429" opacity=".8">gel cleanser · 150 ml</text>
+  </g>
+  </g></g></svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000"><rect width="800" height="1000" fill="#F6EBE1"/>
+    <path d="M633.0382124287594,520 Q633.0382124287594,520 624.9847931481445,628.4656869337648 Q616.9313738675296,736.9313738675296 508.4656869337648,780.4306999134552 Q400,823.9300259593808 317.2726071970631,754.6924057826272 Q234.54521439412622,685.4547856058738 152.24934669005563,602.727392802937 Q69.95347898598504,520 138.8152722879487,423.8385327949562 Q207.67706558991233,327.6770655899124 303.8385327949561,297.19020996832364 Q399.99999999999994,266.70335434673484 518.886430553412,274.46524661995534 Q637.772861106824,282.22713889317583 635.4055367677918,401.1135694465879Z" fill="#EBD9CA"/>
+    <path transform="translate(150 180)" d="M0 -34 C 6.12 -6.12 6.12 -6.12 34 0 C 6.12 6.12 6.12 6.12 0 34 C -6.12 6.12 -6.12 6.12 -34 0 C -6.12 -6.12 -6.12 -6.12 0 -34Z" fill="#DB2429"/><path transform="translate(660 820)" d="M0 -22 C 3.96 -3.96 3.96 -3.96 22 0 C 3.96 3.96 3.96 3.96 0 22 C -3.96 3.96 -3.96 3.96 -22 0 C -3.96 -3.96 -3.96 -3.96 0 -22Z" fill="#8A5A44"/><path transform="translate(650 200) scale(2.4)" d="M0 8 C -14 -6 -6 -20 0 -10 C 6 -20 14 -6 0 8Z" fill="#DB2429"/>
+    <circle cx="164.8" cy="820" r="19.2" fill="#fff"/><circle cx="152.4" cy="841.477430013854" r="19.2" fill="#fff"/><circle cx="127.60000000000001" cy="841.4774300138541" r="19.2" fill="#fff"/><circle cx="115.2" cy="820" r="19.2" fill="#fff"/><circle cx="127.6" cy="798.522569986146" r="19.2" fill="#fff"/><circle cx="152.4" cy="798.522569986146" r="19.2" fill="#fff"/><circle cx="140" cy="820" r="15.2" fill="#8A5A44"/>
+    <ellipse cx="400" cy="800" rx="200" ry="24" fill="#2B1D1C" opacity=".08"/>
+    <g transform="translate(400 545)"><g>
+    <path d="M-120 -300 L120 -300 L104 180 Q100 200 80 200 L-80 200 Q-100 200 -104 180Z" fill="#E7CDB8"/>
+    <rect x="-125" y="-318" width="250" height="26" rx="6" fill="#E7CDB8" opacity=".85"/>
+    <path d="M-92 -280 L-70 -280 L-78 180 L-92 180Z" fill="#fff" opacity=".25"/>
+    <rect x="-78" y="196" width="156" height="70" rx="20" fill="#8A5A44"/>
+    <g>
+    <rect x="-84" y="-210" width="168" height="159.6" rx="20.16" fill="#FFF9F1"/>
+    <text x="0" y="-176.4" text-anchor="middle" font-family="'Bricolage Grotesque','Plus Jakarta Sans',Poppins,Arial,sans-serif" font-size="12.6" font-weight="600" letter-spacing="2" fill="#8A5A44">LOVELY GIRL</text>
+    <path transform="translate(0 -149.52) scale(1.176)" d="M0 8 C -14 -6 -6 -20 0 -10 C 6 -20 14 -6 0 8Z" fill="#8A5A44"/>
+    <text x="0" y="-115.91999999999999" text-anchor="middle" font-family="'Bricolage Grotesque','Plus Jakarta Sans',Poppins,Arial,sans-serif" font-size="26.88" font-weight="800" fill="#8A5A44">Pore</text>
+    <text x="0" y="-89.04" text-anchor="middle" font-family="'Bricolage Grotesque','Plus Jakarta Sans',Poppins,Arial,sans-serif" font-size="26.88" font-weight="800" fill="#8A5A44">Pop</text>
+    <text x="0" y="-65.52000000000001" text-anchor="middle" font-family="'Bricolage Grotesque','Plus Jakarta Sans',Poppins,Arial,sans-serif" font-size="10.92" font-weight="500" fill="#8A5A44" opacity=".8">foam cleanser · 120 ml</text>
+  </g>
+  </g></g></svg>

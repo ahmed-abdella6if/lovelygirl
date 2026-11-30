@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600"><rect width="600" height="600" fill="#F8E6D6"/>
+    <path d="M462.5605521651609,310 Q462.5605521651609,310 448.38182790851977,377.10155182593934 Q434.2031036518787,444.2031036518787 367.10155182593934,484.62694074852374 Q300,525.0507778451688 245.49598165890552,472.0294072636789 Q190.99196331781104,419.00803668218896 140.47548780005837,364.5040183410945 Q89.95901228230574,310 125.51770044522547,240.53819430407262 Q161.0763886081452,171.07638860814524 230.5381943040726,161.20095266301888 Q299.99999999999994,151.32551671789253 378.70423188236873,151.95852647657745 Q457.4084637647376,152.59153623526234 459.9845079649492,231.29576811763116Z" fill="#fff"/><path transform="translate(90 90)" d="M0 -26 C 4.68 -4.68 4.68 -4.68 26 0 C 4.68 4.68 4.68 4.68 0 26 C -4.68 4.68 -4.68 4.68 -26 0 C -4.68 -4.68 -4.68 -4.68 0 -26Z" fill="#DB2429"/><path transform="translate(520 520) scale(2)" d="M0 8 C -14 -6 -6 -20 0 -10 C 6 -20 14 -6 0 8Z" fill="#DB2429"/>
+    <g transform="translate(300 320) scale(.62) rotate(12)"><g>
+    <path d="M-120 -300 L120 -300 L104 180 Q100 200 80 200 L-80 200 Q-100 200 -104 180Z" fill="#FFF1E2"/>
+    <rect x="-125" y="-318" width="250" height="26" rx="6" fill="#FFF1E2" opacity=".85"/>
+    <path d="M-92 -280 L-70 -280 L-78 180 L-92 180Z" fill="#fff" opacity=".25"/>
+    <rect x="-78" y="196" width="156" height="70" rx="20" fill="#DB2429"/>
+    <g>
+    <rect x="-84" y="-210" width="168" height="159.6" rx="20.16" fill="#DB2429"/>
+    <text x="0" y="-176.4" text-anchor="middle" font-family="'Bricolage Grotesque','Plus Jakarta Sans',Poppins,Arial,sans-serif" font-size="12.6" font-weight="600" letter-spacing="2" fill="#FFF9F1">LOVELY GIRL</text>
+    <path transform="translate(0 -149.52) scale(1.176)" d="M0 8 C -14 -6 -6 -20 0 -10 C 6 -20 14 -6 0 8Z" fill="#FFF9F1"/>
+    <text x="0" y="-115.91999999999999" text-anchor="middle" font-family="'Bricolage Grotesque','Plus Jakarta Sans',Poppins,Arial,sans-serif" font-size="26.88" font-weight="800" fill="#FFF9F1">Milky</text>
+    <text x="0" y="-89.04" text-anchor="middle" font-family="'Bricolage Grotesque','Plus Jakarta Sans',Poppins,Arial,sans-serif" font-size="26.88" font-weight="800" fill="#FFF9F1">Hug</text>
+    <text x="0" y="-65.52000000000001" text-anchor="middle" font-family="'Bricolage Grotesque','Plus Jakarta Sans',Poppins,Arial,sans-serif" font-size="10.92" font-weight="500" fill="#FFF9F1" opacity=".8">cream cleanser · 150 ml</text>
+  </g>
+  </g></g></svg>

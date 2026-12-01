@@ -131,7 +131,9 @@ export default function Homepage() {
       <PageHeader title={t('a.content')} sub={L('Everything on the homepage is editable here.', 'كل حاجة في الصفحة الرئيسية بتتعدل من هنا.')} />
       <SettingsForm settingKey="announcement" onSaved={reload} title={L('Announcement bar', 'شريط الإعلانات')} fields={[
         { key: 'enabled', label: L('Show announcement bar', 'إظهار الشريط'), type: 'bool', full: true },
-        { key: 'text', label: L('Message', 'الرسالة'), type: 'bi' },
+        { key: 'text', label: L('Message', 'الرسالة'), type: 'bi', full: true,
+          help: L('Separate parts with ✿. Write {threshold} where the free-shipping amount goes, e.g. "Free shipping on orders over {threshold}". That part follows Shipping settings and hides itself when free shipping is off.',
+            'افصلي الأجزاء بـ ✿. اكتبي {threshold} مكان مبلغ الشحن المجاني، مثلاً "شحن مجاني للطلبات فوق {threshold}". الجزء ده بيتبع إعدادات الشحن وبيختفي لو الشحن المجاني مقفول.') },
         { key: 'link', label: L('Link (optional)', 'رابط (اختياري)'), type: 'url' },
         { key: 'bg_color', label: L('Background', 'الخلفية'), type: 'color' },
         { key: 'text_color', label: L('Text colour', 'لون النص'), type: 'color' },

@@ -29,8 +29,8 @@ insert into public.website_settings (key, value) values
   'og_image','/brand/og.jpg')),
 ('announcement', jsonb_build_object(
   'enabled',true,
-  'text_en','Free shipping on orders over 1,000 EGP ✿ Cash on delivery available',
-  'text_ar','شحن مجاني للطلبات فوق ١٠٠٠ جنيه ✿ الدفع عند الاستلام متاح',
+  'text_en','Free shipping on orders over {threshold} ✿ Cash on delivery available',
+  'text_ar','شحن مجاني للطلبات فوق {threshold} ✿ الدفع عند الاستلام متاح',
   'bg_color','#DB2429','text_color','#FFF9F1','link','/shop',
   'countdown_enabled',false,'countdown_ends_at',null)),
 ('contact', jsonb_build_object(

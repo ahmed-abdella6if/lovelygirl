@@ -6,7 +6,7 @@ import { Toaster } from 'sonner';
 import { useI18n } from '@/lib/i18n';
 import { useStore } from '@/lib/store';
 import { useCart, useWishlist } from '@/lib/cart';
-import { pick, waLink } from '@/lib/format';
+import { money, pick, waLink } from '@/lib/format';
 import { supabase } from '@/lib/supabase';
 import CartDrawer from './CartDrawer';
 import Footer from './Footer';
@@ -27,12 +27,24 @@ function Countdown({ to }: { to: string }) {
   );
 }
 
+/**
+ * The bar text is split on ✿. A part containing {threshold} is the free-shipping promise: it shows the live
+ * threshold from Admin → Shipping, and is dropped entirely while free shipping is switched off.
+ */
+function announcementText(text: string, shipping: { free_shipping_enabled: boolean; free_shipping_threshold: number } | null, lang: 'ar' | 'en') {
+  if (!text) return '';
+  return text.split('✿').map((p) => p.trim()).filter(Boolean)
+    .filter((p) => !p.includes('{threshold}') || shipping?.free_shipping_enabled)
+    .map((p) => p.replaceAll('{threshold}', money(shipping?.free_shipping_threshold ?? 0, lang)))
+    .join(' ✿ ');
+}
+
 function AnnouncementBar() {
-  const { settings } = useStore();
+  const { settings, shipping } = useStore();
   const { lang } = useI18n();
   const a = settings.announcement;
   if (!a?.enabled) return null;
-  const text = pick(a, 'text', lang);
+  const text = announcementText(pick(a, 'text', lang), shipping, lang);
   if (!text) return null;
   const inner = (
     <>

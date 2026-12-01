@@ -21,6 +21,7 @@ interface StoreCtx {
   categories: Category[];
   sections: HomeSection[];
   banners: Banner[];
+  shipping: { free_shipping_enabled: boolean; free_shipping_threshold: number } | null;
   reload: () => Promise<void>;
 }
 
@@ -29,16 +30,17 @@ const Ctx = createContext<StoreCtx>(null as unknown as StoreCtx);
 
 export function StoreProvider({ children }: { children: ReactNode }) {
   const [state, setState] = useState<Omit<StoreCtx, 'reload'>>({
-    ready: false, failed: false, settings: empty, socials: [], categories: [], sections: [], banners: [],
+    ready: false, failed: false, settings: empty, socials: [], categories: [], sections: [], banners: [], shipping: null,
   });
 
   const load = useCallback(async () => {
-    const [s, so, c, h, b] = await Promise.all([
+    const [s, so, c, h, b, sh] = await Promise.all([
       supabase.from('website_settings').select('key,value'),
       supabase.from('social_links').select('*').eq('is_enabled', true).order('sort_order'),
       supabase.from('categories').select('*').eq('is_visible', true).order('sort_order'),
       supabase.from('homepage_sections').select('*').order('sort_order'),
       supabase.from('banners').select('*').eq('is_active', true).order('sort_order'),
+      supabase.from('shipping_settings').select('free_shipping_enabled,free_shipping_threshold').eq('id', 1).maybeSingle(),
     ]);
     if (s.error) { setState((x) => ({ ...x, ready: true, failed: true })); return; }
     const settings = { ...empty } as Settings;
@@ -46,6 +48,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     const now = Date.now();
     setState({
       ready: true, failed: false, settings,
+      shipping: sh.data ? { free_shipping_enabled: !!sh.data.free_shipping_enabled, free_shipping_threshold: Number(sh.data.free_shipping_threshold) } : null,
       socials: (so.data ?? []) as SocialLink[],
       categories: (c.data ?? []) as Category[],
       sections: (h.data ?? []) as HomeSection[],

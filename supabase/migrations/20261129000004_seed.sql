@@ -9,7 +9,7 @@ insert into public.website_settings (key, value) values
   'store_name_en','Lovely Girl','store_name_ar','لافلي جيرل',
   'logo_url','/brand/logo.webp','favicon_url','/brand/favicon-48.png',
   'email','hello@lovelygirlclub.com','phone','01228399840','whatsapp','201228399840',
-  'currency','EGP','default_lang','ar',
+  'currency','EGP','default_lang','en',
   'tax_enabled',false,'tax_rate',14,'tax_inclusive',true,
   'store_open',true,'maintenance_mode',false,
   'maintenance_message_en','We are glowing up! Back very soon 💋',

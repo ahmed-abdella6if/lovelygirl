@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { supabase } from './supabase';
+import { useI18n } from './i18n';
 import type { Banner, Category, HomeSection, SocialLink } from './types';
 
 export interface Settings {
@@ -54,6 +55,11 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   }, []);
 
   useEffect(() => { load(); }, [load]);
+
+  // store default language (Admin → Settings), unless the visitor picked one
+  const { setDefaultLang } = useI18n();
+  const defaultLang = state.settings.general?.default_lang;
+  useEffect(() => { if (defaultLang) setDefaultLang(defaultLang); }, [defaultLang, setDefaultLang]);
 
   // keep favicon in sync with settings
   useEffect(() => {

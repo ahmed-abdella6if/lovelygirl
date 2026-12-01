@@ -209,26 +209,38 @@ interface I18n {
   lang: Lang;
   dir: 'rtl' | 'ltr';
   setLang: (l: Lang) => void;
+  setDefaultLang: (l: Lang) => void;
   t: (k: Key | string, vars?: Record<string, string | number>) => string;
 }
 
 const Ctx = createContext<I18n>(null as unknown as I18n);
 
+// Only an explicit choice from the language switch is remembered; otherwise the store default
+// (Admin → Settings → Default language, English if unset) applies.
+const PICK_KEY = 'lgc_lang_pick';
+const readPick = (): Lang | null => {
+  try { const v = localStorage.getItem(PICK_KEY); return v === 'ar' || v === 'en' ? v : null; } catch { return null; }
+};
+
 export function I18nProvider({ children }: { children: ReactNode }) {
-  const [lang, setLangState] = useState<Lang>(() => {
-    try { return (localStorage.getItem('lgc_lang') as Lang) || 'ar'; } catch { return 'ar'; }
-  });
+  const [lang, setLangState] = useState<Lang>(() => readPick() || 'en');
   useEffect(() => {
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
-    try { localStorage.setItem('lgc_lang', lang); } catch { /* ignore */ }
   }, [lang]);
+  const setLang = useCallback((l: Lang) => {
+    try { localStorage.setItem(PICK_KEY, l); } catch { /* ignore */ }
+    setLangState(l);
+  }, []);
+  const setDefaultLang = useCallback((l: Lang) => {
+    if (!readPick() && (l === 'ar' || l === 'en')) setLangState(l);
+  }, []);
   const t = useCallback((k: string, vars?: Record<string, string | number>) => {
     let s = (dict[lang] as Record<string, string>)[k] ?? (en as Record<string, string>)[k] ?? k;
     if (vars) for (const [a, b] of Object.entries(vars)) s = s.replaceAll(`{${a}}`, String(b));
     return s;
   }, [lang]);
-  const value = useMemo(() => ({ lang, dir: lang === 'ar' ? 'rtl' as const : 'ltr' as const, setLang: setLangState, t }), [lang, t]);
+  const value = useMemo(() => ({ lang, dir: lang === 'ar' ? 'rtl' as const : 'ltr' as const, setLang, setDefaultLang, t }), [lang, setLang, setDefaultLang, t]);
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }
 

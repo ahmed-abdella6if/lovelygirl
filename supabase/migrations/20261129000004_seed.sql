@@ -8,7 +8,7 @@ insert into public.website_settings (key, value) values
 ('general', jsonb_build_object(
   'store_name_en','Lovely Girl','store_name_ar','لافلي جيرل',
   'logo_url','/brand/logo.webp','favicon_url','/brand/favicon-48.png',
-  'email','hello@lovelygirlclub.com','phone','01228399840','whatsapp','201228399840',
+  'email','','phone','01228399840','whatsapp','201228399840',
   'currency','EGP','default_lang','en',
   'tax_enabled',false,'tax_rate',14,'tax_inclusive',true,
   'store_open',true,'maintenance_mode',false,
@@ -34,7 +34,7 @@ insert into public.website_settings (key, value) values
   'bg_color','#DB2429','text_color','#FFF9F1','link','/shop',
   'countdown_enabled',false,'countdown_ends_at',null)),
 ('contact', jsonb_build_object(
-  'email','hello@lovelygirlclub.com','phone','01228399840','whatsapp','201228399840',
+  'email','','phone','01228399840','whatsapp','201228399840',
   'address_en','Cairo, Egypt','address_ar','القاهرة، مصر',
   'hours_en','Sat – Thu · 11am – 9pm','hours_ar','السبت – الخميس · ١١ص – ٩م',
   'whatsapp_message_en','Hi Lovely Girl! 💌','whatsapp_message_ar','أهلاً لافلي جيرل! 💌',

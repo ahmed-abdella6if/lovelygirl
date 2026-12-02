@@ -179,7 +179,7 @@ export default function OrderDetail() {
       {/* printable invoice */}
       <div className="hidden print:block">
         <div className="flex items-start justify-between border-b-2 border-black pb-4">
-          <div><img src={settings.general?.logo_url || '/brand/logo.png'} alt="" className="h-16 w-auto" /><p className="mt-2 text-sm">{settings.contact?.phone} · {settings.contact?.email}</p></div>
+          <div><img src={settings.general?.logo_url || '/brand/logo.png'} alt="" className="h-16 w-auto" /><p className="mt-2 text-sm">{[settings.contact?.phone, settings.contact?.email].filter(Boolean).join(' · ')}</p></div>
           <div className="text-end"><h1 className="text-2xl font-bold">{L('INVOICE', 'فاتورة')}</h1><p>{o.order_number}</p><p className="text-sm">{date(o.created_at, lang, true)}</p></div>
         </div>
         <div className="my-4 text-sm"><p className="font-bold">{o.customer_name} · <span dir="ltr">{o.phone}</span></p><p>{o.governorate_name} — {o.area_name}</p><p>{o.address}</p></div>

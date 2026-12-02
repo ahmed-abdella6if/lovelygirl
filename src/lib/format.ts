@@ -55,11 +55,19 @@ export function miniMarkdown(src: string) {
       .replace(/\[(.+?)\]\(((?:https?:\/\/|\/|mailto:|tel:)[^\s)]+)\)/g, '<a href="$2" rel="noopener">$1</a>');
   const out: string[] = [];
   let list: string[] = [];
-  const flush = () => { if (list.length) { out.push(`<ul>${list.join('')}</ul>`); list = []; } };
+  let tag: 'ul' | 'ol' = 'ul';
+  const flush = () => { if (list.length) { out.push(`<${tag}>${list.join('')}</${tag}>`); list = []; } };
+  const item = (t: 'ul' | 'ol', text: string) => {
+    if (list.length && tag !== t) flush();
+    tag = t;
+    list.push(`<li>${inline(text)}</li>`);
+  };
   for (const raw of (src || '').split(/\n/)) {
     const l = raw.trim();
     if (!l) { flush(); continue; }
-    if (l.startsWith('- ')) { list.push(`<li>${inline(l.slice(2))}</li>`); continue; }
+    if (l.startsWith('- ')) { item('ul', l.slice(2)); continue; }
+    const n = /^\d+[.)]\s+(.*)$/.exec(l);
+    if (n) { item('ol', n[1]); continue; }
     flush();
     if (l.startsWith('### ')) out.push(`<h3>${inline(l.slice(4))}</h3>`);
     else if (l.startsWith('## ')) out.push(`<h2>${inline(l.slice(3))}</h2>`);

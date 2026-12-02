@@ -230,6 +230,13 @@ export default function Checkout() {
               <button disabled={busy || !shownCalc || shownCalc.errors.some((e) => !['INVALID_GOVERNORATE', 'INVALID_AREA'].includes(e.code))} className="btn-primary w-full !py-4 !text-base">
                 {busy ? <><Loader2 className="h-5 w-5 animate-spin" />{t('checkout.placing')}</> : method === 'paymob' ? <><Lock className="h-4 w-4" />{t('checkout.payNow')}</> : t('checkout.place')}
               </button>
+              <p className="text-center text-xs leading-6 text-ink-soft">
+                {t('checkout.agree')}{' '}
+                <Link to="/pages/terms" target="_blank" className="font-semibold text-brand underline underline-offset-2">{t('policy.terms')}</Link>{lang === 'ar' ? '،' : ','}{' '}
+                <Link to="/pages/privacy" target="_blank" className="font-semibold text-brand underline underline-offset-2">{t('policy.privacy')}</Link>{' '}
+                {t('checkout.and')}{lang === 'ar' ? '' : ' '}
+                <Link to="/pages/returns" target="_blank" className="font-semibold text-brand underline underline-offset-2">{t('policy.returns')}</Link>.
+              </p>
               <p className="flex items-center justify-center gap-2 text-xs text-ink-soft"><Lock className="h-3.5 w-3.5" />{t('checkout.secure')}</p>
             </div>
           </aside>

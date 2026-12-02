@@ -12,7 +12,7 @@ export default function Pages() {
         sub={L('About, contact intro and policy pages. Formatting: "## Heading", "- list item", "**bold**", "[text](/link)".', 'صفحة عنّا، مقدمة التواصل وصفحات السياسات. التنسيق: "## عنوان"، "- عنصر"، "**عريض**"، "[نص](/رابط)".')}
         transformOut={(v) => ({ ...v, slug: slugify(v.slug || v.title_en || '') })}
         fields={[
-          { key: 'slug', label: L('Slug (about, contact, privacy, terms, shipping-returns, or a new one)', 'الرابط (about, contact, privacy, terms, shipping-returns أو جديد)'), type: 'text', required: true, dir: 'ltr' },
+          { key: 'slug', label: L('Slug (about, contact, privacy, terms, shipping, returns, or a new one)', 'الرابط (about, contact, privacy, terms, shipping, returns أو جديد)'), type: 'text', required: true, dir: 'ltr' },
           { key: 'title', label: L('Title', 'العنوان'), type: 'bi', required: true },
           { key: 'body', label: L('Content', 'المحتوى'), type: 'bi', multiline: true },
           { key: 'meta_description', label: L('SEO description', 'وصف SEO'), type: 'bi' },

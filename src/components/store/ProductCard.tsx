@@ -19,7 +19,6 @@ export default function ProductCard({ p, index = 0 }: { p: PricedProduct; index?
   const low = Number(settings.general?.low_stock_threshold ?? 5);
   const img1 = p.images[0], img2 = p.images[1];
   const off = pct(p.original_price, p.unit_price);
-  const badge = pick(p, 'badge', lang);
   const tilt = index % 2 ? 'rotate-3' : '-rotate-3';
   const name = pick(p, 'name', lang);
 
@@ -44,7 +43,6 @@ export default function ProductCard({ p, index = 0 }: { p: PricedProduct; index?
         </Link>
         <div className="pointer-events-none absolute start-3 top-3 flex flex-col items-start gap-1.5">
           {off > 0 && <span className={`rounded-full border-2 border-ink bg-brand px-2.5 py-1 text-xs font-extrabold text-cream ${tilt}`}>{t('common.off', { n: off })}</span>}
-          {badge && <span className="rounded-full border-2 border-ink bg-cream px-2.5 py-1 text-xs font-bold">{badge}</span>}
           {!p.inStock && <span className="rounded-full bg-ink px-2.5 py-1 text-xs font-bold text-cream">{t('common.outOfStock')}</span>}
         </div>
         <button
@@ -68,7 +66,6 @@ export default function ProductCard({ p, index = 0 }: { p: PricedProduct; index?
       </div>
       <div className="mt-4 px-1">
         <Link to={`/product/${p.slug}`} className="font-display text-lg font-extrabold leading-tight hover:text-brand">{name}</Link>
-        {pick(p, 'short_desc', lang) && <p className="mt-1 line-clamp-2 text-sm text-ink-soft">{pick(p, 'short_desc', lang)}</p>}
         <div className="mt-2 flex items-center justify-between gap-2">
           <Price price={p.unit_price} original={p.original_price} size="sm" />
           {p.inStock && p.totalStock <= low && <span className="text-xs font-bold text-brand">{t('common.lowStock', { n: p.totalStock })}</span>}

@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { ArrowDown, ArrowLeft, ArrowUp, ExternalLink, ImagePlus, Loader2, Plus, Save, Trash2 } from 'lucide-react';
+import { ArrowDown, ArrowLeft, ArrowUp, ExternalLink, ImagePlus, Loader2, Package, Plus, Save, Trash2 } from 'lucide-react';
 import { toast } from 'sonner';
 import { mediaUrl, supabase } from '@/lib/supabase';
 import { useI18n } from '@/lib/i18n';
-import { pick, slugify } from '@/lib/format';
+import { money, pick, slugify } from '@/lib/format';
 import { FormGrid, PageHeader, Toggle, useL, type FieldDef } from '../ui';
 
 const SKIN = ['all', 'dry', 'oily', 'combination', 'sensitive', 'normal', 'acne', 'mature'];
@@ -12,7 +12,7 @@ const EMPTY = {
   slug: '', sku: '', name_en: '', name_ar: '', short_desc_en: '', short_desc_ar: '', description_en: '', description_ar: '',
   ingredients_en: '', ingredients_ar: '', benefits_en: '', benefits_ar: '', how_to_use_en: '', how_to_use_ar: '', details_en: '', details_ar: '',
   skin_types: [] as string[], size_label: '', badge_en: '', badge_ar: '', price: 0, sale_price: null as number | null, stock: 0,
-  is_active: true, is_featured: false, is_best_seller: false, sort_order: 0, meta_title: '', meta_description: '',
+  is_active: true, is_featured: false, is_best_seller: false, is_bundle: false, sort_order: 0, meta_title: '', meta_description: '',
 };
 
 export default function ProductEdit() {
@@ -27,16 +27,21 @@ export default function ProductEdit() {
   const [images, setImages] = useState<any[]>([]);
   const [variants, setVariants] = useState<any[]>([]);
   const [removedVariants, setRemovedVariants] = useState<string[]>([]);
+  const [bundleItems, setBundleItems] = useState<{ product_id: string; quantity: number }[]>([]);
+  const [allProducts, setAllProducts] = useState<any[]>([]);
   const [busy, setBusy] = useState(false);
   const [uploading, setUploading] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     supabase.from('categories').select('id,name_en,name_ar').order('sort_order').then(({ data }) => setCats(data ?? []));
+    supabase.from('products').select('id,name_en,name_ar,price,sale_price,stock,is_active,is_bundle,product_variants(id)').order('sort_order')
+      .then(({ data }) => setAllProducts(data ?? []));
     if (isNew) return;
-    supabase.from('products').select('*, product_images(*), product_categories(category_id), product_variants(*)').eq('id', id!).single().then(({ data, error }) => {
+    supabase.from('products').select('*, product_images(*), product_categories(category_id), product_variants(*), bundle_items:product_bundle_items!product_bundle_items_bundle_id_fkey(product_id,quantity,sort_order)').eq('id', id!).single().then(({ data, error }) => {
       if (error) { toast.error(error.message); return; }
-      const { product_images, product_categories, product_variants, ...rest } = data;
+      const { product_images, product_categories, product_variants, bundle_items, ...rest } = data;
+      setBundleItems([...(bundle_items ?? [])].sort((a: any, b: any) => a.sort_order - b.sort_order).map((b: any) => ({ product_id: b.product_id, quantity: b.quantity })));
       setP(rest);
       setImages([...product_images].sort((a: any, b: any) => a.sort_order - b.sort_order));
       setCatIds(product_categories.map((c: any) => c.category_id));
@@ -65,6 +70,11 @@ export default function ProductEdit() {
 
   const save = async () => {
     if (!p.name_en || !p.name_ar || !p.slug) { toast.error(L('Name (EN/AR) and slug are required', 'الاسم بالعربي والإنجليزي والرابط مطلوبين')); return; }
+    if (p.is_bundle) {
+      if (!bundleItems.length || bundleItems.some((b) => !b.product_id)) { toast.error(L('Pick at least one product for the bundle', 'اختاري منتج واحد على الأقل للباندل')); return; }
+      if (new Set(bundleItems.map((b) => b.product_id)).size !== bundleItems.length) { toast.error(L('Each product can only be added once — raise its quantity instead', 'كل منتج يتضاف مرة واحدة — زوّدي الكمية بدل كده')); return; }
+      if (variants.length) { toast.error(L('A bundle cannot have variations — remove them first', 'الباندل ميبقاش فيه أحجام — امسحيها الأول')); return; }
+    }
     if (p.sale_price != null && Number(p.sale_price) >= Number(p.price)) { toast.error(L('Sale price must be lower than price', 'سعر الخصم لازم يكون أقل من السعر')); return; }
     setBusy(true);
     const { id: pid, created_at, updated_at, sales_count, slugTouched, ...rest } = p;
@@ -73,6 +83,12 @@ export default function ProductEdit() {
     const res = isNew ? await supabase.from('products').insert(payload).select('id').single() : await supabase.from('products').update(payload).eq('id', pid).select('id').single();
     if (res.error) { setBusy(false); toast.error(res.error.message); return; }
     const productId = res.data.id;
+    // bundle contents (replace the set; the database recalculates the bundle's stock)
+    await supabase.from('product_bundle_items').delete().eq('bundle_id', productId);
+    if (p.is_bundle && bundleItems.length) {
+      const r = await supabase.from('product_bundle_items').insert(bundleItems.map((b, i) => ({ bundle_id: productId, product_id: b.product_id, quantity: Math.min(20, Math.max(1, Number(b.quantity) || 1)), sort_order: i })));
+      if (r.error) toast.error(r.error.message);
+    }
     // categories
     await supabase.from('product_categories').delete().eq('product_id', productId);
     if (catIds.length) await supabase.from('product_categories').insert(catIds.map((c) => ({ product_id: productId, category_id: c })));
@@ -85,6 +101,10 @@ export default function ProductEdit() {
       const row = { product_id: productId, name_en: v.name_en, name_ar: v.name_ar, sku: v.sku || null, price: Number(v.price), sale_price: v.sale_price === '' || v.sale_price == null ? null : Number(v.sale_price), stock: Number(v.stock || 0), is_active: v.is_active !== false, sort_order: i };
       const r = v.id ? await supabase.from('product_variants').update(row).eq('id', v.id) : await supabase.from('product_variants').insert(row);
       if (r.error) toast.error(`${v.name_en}: ${r.error.message}`);
+    }
+    if (p.is_bundle) {
+      const { data: fresh } = await supabase.from('products').select('stock').eq('id', productId).single();
+      if (fresh) setP((x) => ({ ...x!, stock: fresh.stock }));
     }
     setBusy(false);
     toast.success(t('a.saved'));
@@ -105,7 +125,7 @@ export default function ProductEdit() {
   const pricing: FieldDef[] = [
     { key: 'price', label: L('Price (EGP)', 'السعر (ج.م)'), type: 'number', required: true },
     { key: 'sale_price', label: L('Sale price (optional)', 'سعر بعد الخصم (اختياري)'), type: 'number' },
-    { key: 'stock', label: L('Stock quantity', 'الكمية في المخزون'), type: 'number', help: variants.length ? L('Ignored while variants exist — each variant has its own stock.', 'مش بيتحسب طول ما فيه أحجام — كل حجم ليه مخزونه.') : undefined },
+    ...(p.is_bundle ? [] : [{ key: 'stock', label: L('Stock quantity', 'الكمية في المخزون'), type: 'number', help: variants.length ? L('Ignored while variants exist — each variant has its own stock.', 'مش بيتحسب طول ما فيه أحجام — كل حجم ليه مخزونه.') : undefined } as FieldDef]),
     { key: 'sku', label: 'SKU', type: 'text', dir: 'ltr' },
     { key: 'size_label', label: L('Size label (e.g. 200 ml)', 'الحجم (مثلاً ٢٠٠ مل)'), type: 'text' },
     { key: 'sort_order', label: t('a.sortOrder'), type: 'number' },
@@ -149,6 +169,48 @@ export default function ProductEdit() {
           </section>
 
           <section className="a-card p-6">
+            <div className="mb-1 flex items-center justify-between gap-3">
+              <div className="flex items-center gap-2"><Package className="h-5 w-5 text-brand" /><h2 className="font-bold">{L('Bundle', 'باندل')}</h2></div>
+              <Toggle checked={!!p.is_bundle} onChange={(v) => { set('is_bundle', v); if (v && !bundleItems.length) setBundleItems([{ product_id: '', quantity: 1 }]); }} label={L('This product is a bundle', 'المنتج ده باندل')} />
+            </div>
+            <p className="mb-4 text-xs text-slate-500">{L('Sell several products together at one price. Stock is calculated automatically from the products inside, and ordering a bundle takes stock from them.', 'بيعي كذا منتج مع بعض بسعر واحد. المخزون بيتحسب لوحده من المنتجات اللي جوه، والطلب بيخصم من مخزونها.')}</p>
+            {p.is_bundle && (() => {
+              const choices = allProducts.filter((x) => x.id !== p.id && !x.is_bundle && !(x.product_variants?.length));
+              const find = (pid: string) => allProducts.find((x) => x.id === pid);
+              const worth = bundleItems.reduce((sum, b) => { const c = find(b.product_id); return sum + (c ? Number(c.sale_price ?? c.price) * (Number(b.quantity) || 1) : 0); }, 0);
+              const avail = bundleItems.length && bundleItems.every((b) => find(b.product_id))
+                ? Math.min(...bundleItems.map((b) => { const c = find(b.product_id); return c.is_active ? Math.floor(c.stock / (Number(b.quantity) || 1)) : 0; })) : 0;
+              const price = Number(p.sale_price ?? p.price) || 0;
+              return (
+                <div className="space-y-3">
+                  {bundleItems.map((b, i) => {
+                    const upd = (k: 'product_id' | 'quantity', v: any) => setBundleItems((x) => x.map((y, j) => (j === i ? { ...y, [k]: v } : y)));
+                    const c = find(b.product_id);
+                    return (
+                      <div key={i} className="flex flex-wrap items-center gap-2">
+                        <select className="a-input min-w-0 flex-1" value={b.product_id} onChange={(e) => upd('product_id', e.target.value)}>
+                          <option value="">{L('Choose a product…', 'اختاري منتج…')}</option>
+                          {choices.map((x) => <option key={x.id} value={x.id}>{pick(x, 'name', lang)} — {money(Number(x.sale_price ?? x.price), lang)}{x.is_active ? '' : ` (${L('hidden', 'مخفي')})`}</option>)}
+                        </select>
+                        <label className="flex items-center gap-1 text-sm text-slate-500">×<input type="number" min={1} max={20} className="a-input w-20" value={b.quantity} onChange={(e) => upd('quantity', e.target.value)} /></label>
+                        {c && <span className="w-24 text-xs text-slate-500">{L('in stock', 'المخزون')}: {c.stock}</span>}
+                        <button onClick={() => setBundleItems((x) => x.filter((_, j) => j !== i))} className="rounded-lg p-2 text-red-600 hover:bg-red-50" aria-label={t('a.delete')}><Trash2 className="h-4 w-4" /></button>
+                      </div>
+                    );
+                  })}
+                  <button onClick={() => setBundleItems((x) => [...x, { product_id: '', quantity: 1 }])} className="a-btn-ghost"><Plus className="h-4 w-4" />{L('Add product', 'إضافة منتج')}</button>
+                  <div className="grid gap-2 rounded-xl bg-slate-50 p-4 text-sm sm:grid-cols-3">
+                    <div><p className="text-xs text-slate-500">{L('Bought separately', 'لو اتشروا لوحدهم')}</p><p className="font-bold">{money(worth, lang)}</p></div>
+                    <div><p className="text-xs text-slate-500">{L('Bundle price', 'سعر الباندل')}</p><p className={`font-bold ${price >= worth && worth > 0 ? 'text-amber-600' : ''}`}>{money(price, lang)}{worth > price && <span className="ms-1 text-xs font-semibold text-green-600">−{money(worth - price, lang)}</span>}</p></div>
+                    <div><p className="text-xs text-slate-500">{L('Bundles available', 'الباندلز المتاحة')}</p><p className="font-bold">{avail}</p></div>
+                  </div>
+                  {price >= worth && worth > 0 && <p className="text-xs text-amber-600">{L('The bundle costs the same or more than buying the products separately.', 'الباندل بنفس سعر المنتجات لوحدها أو أغلى.')}</p>}
+                </div>
+              );
+            })()}
+          </section>
+
+          {!p.is_bundle && (<section className="a-card p-6">
             <div className="mb-4 flex items-center justify-between">
               <div><h2 className="font-bold">{L('Variations (sizes)', 'الأحجام / الاختيارات')}</h2><p className="text-xs text-slate-500">{L('Optional. When present, customers must pick one and each has its own price & stock.', 'اختياري. لو موجودة، العميلة لازم تختار واحد وكل واحد ليه سعر ومخزون.')}</p></div>
               <button onClick={() => setVariants((v) => [...v, { name_en: '', name_ar: '', sku: '', price: p.price, sale_price: null, stock: 0, is_active: true }])} className="a-btn-ghost"><Plus className="h-4 w-4" />{t('a.add')}</button>
@@ -173,7 +235,7 @@ export default function ProductEdit() {
                 })}</tbody>
               </table></div>
             )}
-          </section>
+          </section>)}
         </div>
 
         <div className="space-y-6">
@@ -183,7 +245,7 @@ export default function ProductEdit() {
             <Toggle checked={p.is_featured} onChange={(v) => set('is_featured', v)} label={L('Featured', 'مميز')} />
             <Toggle checked={p.is_best_seller} onChange={(v) => set('is_best_seller', v)} label={L('Best seller', 'الأكثر مبيعًا')} />
           </section>
-          <section className="a-card p-6"><h2 className="mb-4 font-bold">{L('Price & inventory', 'السعر والمخزون')}</h2><FormGrid fields={pricing} values={p} setValue={set} /></section>
+          <section className="a-card p-6"><h2 className="mb-4 font-bold">{L('Price & inventory', 'السعر والمخزون')}</h2>{p.is_bundle && <p className="mb-4 rounded-xl bg-blue-50 p-3 text-sm text-blue-800">{L('Stock', 'المخزون')}: <b>{isNew ? '—' : p.stock}</b> · {L('calculated from the products in the bundle', 'بيتحسب من المنتجات اللي في الباندل')}</p>}<FormGrid fields={pricing} values={p} setValue={set} /></section>
           <section className="a-card p-6">
             <h2 className="mb-3 font-bold">{t('a.categories')}</h2>
             <div className="flex flex-wrap gap-1.5">{cats.map((c) => {

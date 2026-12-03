@@ -25,7 +25,7 @@ export interface Product {
   skin_types: string[]; size_label: string | null;
   badge_en: string | null; badge_ar: string | null;
   price: number; sale_price: number | null; stock: number;
-  is_active: boolean; is_featured: boolean; is_best_seller: boolean;
+  is_active: boolean; is_featured: boolean; is_best_seller: boolean; is_bundle?: boolean;
   sort_order: number; sales_count: number; created_at: string;
   meta_title: string | null; meta_description: string | null;
   product_images?: ProductImage[];
@@ -34,6 +34,11 @@ export interface Product {
 }
 
 export interface Pricing { product_id: string; variant_id: string | null; unit_price: number; original_price: number }
+
+export interface BundleComponent {
+  quantity: number; id: string; slug: string; name_en: string; name_ar: string;
+  image: string | null; unit_price: number; size_label: string | null;
+}
 
 export interface PricedProduct extends Product {
   unit_price: number; original_price: number; images: ProductImage[]; variants: Variant[];

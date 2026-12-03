@@ -1,5 +1,5 @@
 import { supabase } from './supabase';
-import type { Pricing, PricedProduct, Product, Review } from './types';
+import type { BundleComponent, Pricing, PricedProduct, Product, Review } from './types';
 
 const SELECT = '*, product_images(*), product_variants(*), product_categories(category_id)';
 
@@ -44,6 +44,23 @@ export async function fetchProductBySlug(slug: string) {
   if (error) throw error;
   if (!data) return null;
   return (await attachPricing([data as Product]))[0];
+}
+
+/** What's inside a bundle, with each product's current price (for the "bought separately" comparison). */
+export async function fetchBundleItems(bundleId: string): Promise<BundleComponent[]> {
+  const { data } = await supabase.from('product_bundle_items')
+    .select('quantity, sort_order, product:products!product_bundle_items_product_id_fkey(id, slug, name_en, name_ar, size_label, price, sale_price, product_images(url, sort_order))')
+    .eq('bundle_id', bundleId).order('sort_order');
+  const rows = ((data ?? []) as any[]).filter((r) => r.product);
+  if (!rows.length) return [];
+  const { data: pr } = await supabase.from('product_pricing').select('*').in('product_id', rows.map((r) => r.product.id)).is('variant_id', null);
+  return rows.map((r) => {
+    const x = r.product;
+    const price = (pr ?? []).find((y: any) => y.product_id === x.id);
+    const img = [...(x.product_images ?? [])].sort((a: any, b: any) => a.sort_order - b.sort_order)[0]?.url ?? null;
+    return { quantity: r.quantity, id: x.id, slug: x.slug, name_en: x.name_en, name_ar: x.name_ar, size_label: x.size_label,
+      image: img, unit_price: Number(price?.unit_price ?? x.sale_price ?? x.price) };
+  });
 }
 
 export async function fetchReviews(productId?: string | null, opts: { homeOnly?: boolean; limit?: number } = {}) {

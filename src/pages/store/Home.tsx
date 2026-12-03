@@ -125,7 +125,7 @@ function BrandIntro({ s }: { s: HomeSection }) {
         <Reveal className="relative">
           {c.image && <img src={mediaUrl(c.image)} alt="" loading="lazy" className="mx-auto aspect-square w-full max-w-md rounded-[2rem] border-2 border-ink object-cover" width={1000} height={1000} />}
           {stickers.map((st, i) => (
-            <span key={i} className={`absolute rounded-full border-2 border-ink px-4 py-2 text-sm font-extrabold shadow-[var(--shadow-pop-sm)] ${['bg-brand text-cream start-0 top-10 -rotate-6', 'bg-cream end-0 bottom-24 rotate-6', 'bg-peach start-6 -bottom-3 -rotate-3'][i % 3]}`}>
+            <span key={i} className={`absolute rounded-full border-2 border-ink px-4 py-2 text-sm font-extrabold shadow-[var(--shadow-pop-sm)] ${['bg-brand text-cream start-0 top-10 -rotate-6', 'bg-cream end-0 top-1/3 rotate-6', 'bg-peach start-6 -bottom-3 -rotate-3'][i % 3]}`}>
               {st}
             </span>
           ))}

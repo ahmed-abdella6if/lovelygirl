@@ -141,7 +141,8 @@ Everything customer-facing comes from the database:
 
 - The **9 seeded products** (names, prices, stock, ingredients) and the **SVG artwork** in `public/seed` are placeholders so the design has something to show. Replace them with your real catalog and photos (Admin → Products).
 - Review the **Privacy, Terms and Shipping & Returns** text (Admin → Pages & FAQ). It is generic starter copy, not legal advice.
-- No store **email** is shown. Add one in Admin → Social & contact if you want it in the footer, Contact page and invoices.
+- Store **email** (`lgclub2026@gmail.com`) is set in Admin → Social & contact and shows in the footer, Contact page and invoices.
+- **Bundles**: in Admin → Products, open or create a product and switch on *This product is a bundle*, then pick the products inside and their quantities. The bundle has its own price; its stock is calculated from the products inside, and orders take stock from them (cancelling gives it back).
 - Upload a 1200×630 **social share image** (Settings → SEO).
 - Check shipping fees per governorate (Admin → Shipping).
 - The **WELCOME10** coupon is seeded **inactive**.

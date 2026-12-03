@@ -6,10 +6,10 @@ import { toast } from 'sonner';
 import { useI18n } from '@/lib/i18n';
 import { useCart, useWishlist } from '@/lib/cart';
 import { useStore } from '@/lib/store';
-import { fetchProductBySlug, fetchProducts, fetchReviews } from '@/lib/catalog';
+import { fetchBundleItems, fetchProductBySlug, fetchProducts, fetchReviews } from '@/lib/catalog';
 import { lines as toLines, money, pct, pick } from '@/lib/format';
 import { mediaUrl, supabase } from '@/lib/supabase';
-import type { PricedProduct, Review } from '@/lib/types';
+import type { BundleComponent, PricedProduct, Review } from '@/lib/types';
 import { Seo } from '@/lib/seo';
 import ProductCard from '@/components/store/ProductCard';
 import { EmptyState, HeartShape, Price, Reveal, SectionHeading, Skeleton, Sparkle, Stars } from '@/components/store/ui';
@@ -29,14 +29,16 @@ export default function ProductPage() {
   const [reviews, setReviews] = useState<Review[]>([]);
   const [related, setRelated] = useState<PricedProduct[]>([]);
   const [added, setAdded] = useState(false);
+  const [bundle, setBundle] = useState<BundleComponent[]>([]);
 
   useEffect(() => {
-    setP(undefined); setImg(0); setQty(1); setTab('description');
+    setP(undefined); setImg(0); setQty(1); setTab('description'); setBundle([]);
     fetchProductBySlug(slug!).then((x) => {
       setP(x);
       setVariant(x?.variants[0]?.id ?? null);
       if (x) {
         fetchReviews(x.id).then(setReviews);
+        if (x.is_bundle) fetchBundleItems(x.id).then(setBundle);
         fetchProducts().then((all) => setRelated(all.filter((o) => o.id !== x.id && o.category_ids.some((c) => x.category_ids.includes(c))).slice(0, 4)));
       }
     }).catch(() => setP(null));
@@ -150,6 +152,34 @@ export default function ProductPage() {
             </div>
           )}
           {!p.variants.length && p.size_label && <p className="mt-6 text-sm font-semibold text-ink-soft">{t('product.size')}: {p.size_label}</p>}
+          {bundle.length > 0 && (() => {
+            const worth = bundle.reduce((s, b) => s + b.unit_price * b.quantity, 0);
+            const save = Math.round((worth - p.unit_price) * 100) / 100;
+            return (
+              <div className="mt-6 rounded-[1.5rem] border-2 border-ink bg-cream p-4">
+                <p className="font-display mb-3 text-lg font-extrabold">{t('product.bundleInside')}</p>
+                <ul className="space-y-2.5">
+                  {bundle.map((b) => (
+                    <li key={b.id}>
+                      <Link to={`/product/${b.slug}`} className="flex items-center gap-3 rounded-2xl p-1 transition hover:bg-blush">
+                        {b.image ? <img src={mediaUrl(b.image)} alt="" className="h-14 w-14 rounded-xl border border-ink/10 bg-white object-cover" loading="lazy" /> : <span className="h-14 w-14 rounded-xl bg-blush" />}
+                        <span className="min-w-0 flex-1">
+                          <span className="block font-bold leading-tight">{pick(b, 'name', lang)}</span>
+                          {b.size_label && <span className="text-xs text-ink-soft">{b.size_label}</span>}
+                        </span>
+                        <span className="chip shrink-0 bg-peach">×{b.quantity}</span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+                {save > 0 && (
+                  <p className="mt-3 border-t border-ink/10 pt-3 text-sm text-ink-soft">
+                    {t('product.bundleWorth', { amount: money(worth, lang) })} · <b className="text-brand">{t('product.bundleSave', { amount: money(save, lang) })}</b>
+                  </p>
+                )}
+              </div>
+            );
+          })()}
 
           <p className={`mt-6 flex items-center gap-2 text-sm font-bold ${stock > 0 ? 'text-emerald-700' : 'text-brand'}`}>
             <span className={`h-2.5 w-2.5 rounded-full ${stock > 0 ? 'bg-emerald-500' : 'bg-brand'}`} />

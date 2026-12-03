@@ -68,10 +68,12 @@ function Categories({ s }: { s: HomeSection }) {
   const { lang } = useI18n();
   const { categories } = useStore();
   if (!categories.length) return null;
+  // 4 (or 8…) categories fill rows of four; otherwise rows of three
+  const cols = categories.length % 4 === 0 ? 'lg:grid-cols-4' : 'lg:grid-cols-3';
   return (
     <section className="mx-auto max-w-7xl px-4 py-14 md:px-8">
       <Reveal><SectionHeading title={pick(s, 'title', lang)} subtitle={pick(s, 'subtitle', lang)} /></Reveal>
-      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <div className={`grid gap-5 sm:grid-cols-2 ${cols}`}>
         {categories.map((c, i) => (
           <Reveal key={c.id} delay={i * 0.08}>
             <Link to={`/shop/${c.slug}`} className="group relative block overflow-hidden rounded-[2rem] border-2 border-ink transition hover:-translate-y-1 hover:shadow-[var(--shadow-pop)]" style={{ background: c.accent_color || '#FFD3CE' }}>

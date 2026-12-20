@@ -144,7 +144,8 @@ export default function Checkout() {
                 </div>
                 <div>
                   <label className="label" htmlFor="ph">{t('checkout.phone')} *</label>
-                  <input id="ph" className="input" required type="tel" inputMode="tel" autoComplete="tel" dir="ltr" placeholder="01xxxxxxxxx" value={form.phone} onChange={(e) => set('phone', e.target.value)} />
+                  <input id="ph" aria-describedby="ph-note" className="input" required type="tel" inputMode="tel" autoComplete="tel" dir="ltr" placeholder="01xxxxxxxxx" value={form.phone} onChange={(e) => set('phone', e.target.value)} />
+                  <p id="ph-note" className="mt-1.5 text-xs font-medium text-ink/70">{t('checkout.phoneNote')}</p>
                   {fieldErr === 'INVALID_PHONE' && <p className="mt-1 text-sm font-semibold text-brand">{t('err.INVALID_PHONE')}</p>}
                 </div>
                 <div>
@@ -209,7 +210,7 @@ export default function Checkout() {
           <aside className="lg:sticky lg:top-24 lg:self-start">
             <div className="card space-y-5 border-2 border-ink p-6">
               <h2 className="font-display text-2xl font-extrabold">{t('checkout.summary')}</h2>
-              <ul className="max-h-72 space-y-3 overflow-y-auto">
+              <ul className="max-h-72 space-y-3 overflow-y-auto pt-2.5">
                 {shownCalc?.lines.map((l) => (
                   <li key={`${l.product_id}:${l.variant_id}`} className="flex items-center gap-3">
                     <span className="relative shrink-0">

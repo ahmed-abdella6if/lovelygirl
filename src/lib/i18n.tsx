@@ -46,7 +46,7 @@ const en = {
   // checkout
   'checkout.title': 'Checkout', 'checkout.contact': 'Your details', 'checkout.delivery': 'Delivery address',
   'checkout.payment': 'Payment', 'checkout.summary': 'Order summary', 'checkout.fullName': 'Full name',
-  'checkout.phone': 'Mobile number', 'checkout.email': 'Email', 'checkout.governorate': 'Governorate',
+  'checkout.phone': 'Mobile number', 'checkout.phoneNote': 'Please enter your WhatsApp number — we use it to contact you about your order.', 'checkout.email': 'Email', 'checkout.governorate': 'Governorate',
   'checkout.city': 'City / Area', 'checkout.selectGovernorate': 'Select governorate', 'checkout.selectArea': 'Select area',
   'checkout.address': 'Detailed address', 'checkout.addressHint': 'Street, building, floor, apartment, landmark',
   'checkout.notes': 'Additional notes', 'checkout.cod': 'Cash on delivery', 'checkout.paymob': 'Pay online',
@@ -149,7 +149,7 @@ const ar: Record<Key, string> = {
   'cart.stockIssue': 'في منتجات اتغيرت — راجعي شنطتك.',
   'checkout.title': 'إتمام الطلب', 'checkout.contact': 'بياناتك', 'checkout.delivery': 'عنوان التوصيل',
   'checkout.payment': 'طريقة الدفع', 'checkout.summary': 'ملخص الطلب', 'checkout.fullName': 'الاسم بالكامل',
-  'checkout.phone': 'رقم الموبايل', 'checkout.email': 'الإيميل', 'checkout.governorate': 'المحافظة',
+  'checkout.phone': 'رقم الموبايل', 'checkout.phoneNote': 'اكتبي رقم عليه واتساب، هنتواصل معاكي عليه بخصوص طلبك.', 'checkout.email': 'الإيميل', 'checkout.governorate': 'المحافظة',
   'checkout.city': 'المدينة / المنطقة', 'checkout.selectGovernorate': 'اختاري المحافظة', 'checkout.selectArea': 'اختاري المنطقة',
   'checkout.address': 'العنوان بالتفصيل', 'checkout.addressHint': 'الشارع، رقم العمارة، الدور، الشقة، علامة مميزة',
   'checkout.notes': 'ملاحظات إضافية', 'checkout.cod': 'الدفع عند الاستلام', 'checkout.paymob': 'الدفع أونلاين',

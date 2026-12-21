@@ -1,8 +1,9 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Heart, Menu, PackageSearch, Search, ShoppingBag, X } from 'lucide-react';
 import { Toaster } from 'sonner';
+import { langPath } from '@/lib/langUrl';
 import { useI18n } from '@/lib/i18n';
 import { useStore } from '@/lib/store';
 import { useCart, useWishlist } from '@/lib/cart';
@@ -94,8 +95,21 @@ function SearchOverlay({ open, onClose }: { open: boolean; onClose: () => void }
   );
 }
 
+/** A real link (so search engines can follow it) that switches language without reloading. */
+function LangLink({ className, children }: { className: string; children: ReactNode }) {
+  const { lang, setLang } = useI18n();
+  const { pathname } = useLocation();
+  const other = lang === 'ar' ? 'en' : 'ar';
+  return (
+    <a href={langPath(pathname, other)} hrefLang={other} lang={other} className={className} aria-label={other === 'ar' ? 'التبديل إلى العربية' : 'Switch to English'}
+      onClick={(e) => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); setLang(other); }}>
+      {children}
+    </a>
+  );
+}
+
 function Header() {
-  const { t, lang, setLang } = useI18n();
+  const { t, lang } = useI18n();
   const { settings } = useStore();
   const { count, setDrawerOpen, bump } = useCart();
   const { ids } = useWishlist();
@@ -136,9 +150,7 @@ function Header() {
             ))}
           </nav>
           <div className="ms-auto flex items-center gap-0.5 md:ms-0">
-            <button onClick={() => setLang(lang === 'ar' ? 'en' : 'ar')} className="hidden h-10 rounded-full border-2 border-ink px-3 text-xs font-extrabold transition hover:bg-ink hover:text-cream sm:block" aria-label="Switch language">
-              {t('lang.switch')}
-            </button>
+            <LangLink className="hidden h-10 items-center rounded-full border-2 border-ink px-3 text-xs font-extrabold transition hover:bg-ink hover:text-cream sm:flex">{t('lang.switch')}</LangLink>
             <button className={iconBtn} onClick={() => setSearch(true)} aria-label={t('nav.search')}><Search className="h-5 w-5" /></button>
             <Link to="/track" className={`${iconBtn} hidden sm:grid`} aria-label={t('nav.account')}><PackageSearch className="h-5 w-5" /></Link>
             <Link to="/wishlist" className={`${iconBtn} hidden sm:grid`} aria-label={t('nav.wishlist')}>
@@ -178,7 +190,7 @@ function Header() {
                 ))}
               </nav>
               <div className="mt-auto space-y-4">
-                <button onClick={() => setLang(lang === 'ar' ? 'en' : 'ar')} className="btn-ghost w-full">{lang === 'ar' ? 'English' : 'العربية'}</button>
+                <LangLink className="btn-ghost w-full">{lang === 'ar' ? 'English' : 'العربية'}</LangLink>
                 <SocialRow />
               </div>
             </motion.aside>

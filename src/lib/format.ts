@@ -1,4 +1,5 @@
 import type { Lang } from './types';
+import { langPath } from './langUrl';
 
 export function money(n: number | null | undefined, lang: Lang) {
   const v = Number(n ?? 0);
@@ -46,13 +47,13 @@ export function lines(s?: string | null) {
 }
 
 /** Tiny, safe markdown subset → HTML (headings, bold, italics, lists, links, paragraphs). Escapes everything first. */
-export function miniMarkdown(src: string) {
+export function miniMarkdown(src: string, lang: Lang = 'en') {
   const esc = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   const inline = (t: string) =>
     esc(t)
       .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
       .replace(/\*(.+?)\*/g, '<em>$1</em>')
-      .replace(/\[(.+?)\]\(((?:https?:\/\/|\/|mailto:|tel:)[^\s)]+)\)/g, '<a href="$2" rel="noopener">$1</a>');
+      .replace(/\[(.+?)\]\(((?:https?:\/\/|\/|mailto:|tel:)[^\s)]+)\)/g, (_m, text, href) => `<a href="${/^\/(?!\/)/.test(href) ? langPath(href, lang) : href}" rel="noopener">${text}</a>`);
   const out: string[] = [];
   let list: string[] = [];
   let tag: 'ul' | 'ol' = 'ul';

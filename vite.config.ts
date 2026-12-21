@@ -18,6 +18,7 @@ function vercelApiDev(): Plugin {
         const url = new URL(req.url || '/', 'http://localhost');
         let route = url.pathname;
         if (route === '/sitemap.xml') route = '/api/sitemap';
+        if (route === '/robots.txt') route = '/api/robots';
         if (!route.startsWith('/api/')) return next();
         const base = path.join(process.cwd(), route);
         const file = [base + '.ts', path.join(base, 'index.ts')].find((f) => fs.existsSync(f));
@@ -49,11 +50,32 @@ function vercelApiDev(): Plugin {
 }
 function safeJson(s: string) { try { return JSON.parse(s); } catch { return {}; } }
 
+/** Emits ar.html, the Arabic shell served for /ar/*, so crawlers see the right language before any JS runs. */
+function arabicShell(): Plugin {
+  return {
+    name: 'arabic-shell',
+    apply: 'build',
+    closeBundle() {
+      const dist = path.join(process.cwd(), 'dist');
+      const swap = (s: string, a: string | RegExp, b: string) => {
+        const out = s.replace(a, b);
+        if (out === s) throw new Error(`arabic-shell: ${a} not found in index.html`);
+        return out;
+      };
+      let html = fs.readFileSync(path.join(dist, 'index.html'), 'utf8');
+      html = swap(html, '<html lang="en" dir="ltr">', '<html lang="ar" dir="rtl">');
+      html = swap(html, /<title>.*?<\/title>/, '<title>لافلي جيرل — سكين كير بيفهمك</title>');
+      html = swap(html, /(name="description" content=")[^"]*/, '$1تونر، غسول ومرطب لبشرة بطلة القصة. توصيل لكل محافظات مصر.');
+      fs.writeFileSync(path.join(dist, 'ar.html'), html);
+    },
+  };
+}
+
 export default defineConfig(({ mode }) => {
   // make server-only env (no VITE_ prefix) available to the /api shim in dev
   Object.assign(process.env, loadEnv(mode, process.cwd(), ''));
   return {
-    plugins: [react(), tailwindcss(), vercelApiDev()],
+    plugins: [react(), tailwindcss(), vercelApiDev(), arabicShell()],
     resolve: { alias: { '@': path.resolve(process.cwd(), 'src') } },
     build: {
       target: 'es2022',

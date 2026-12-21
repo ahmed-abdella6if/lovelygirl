@@ -12,7 +12,7 @@ const EMPTY = {
   slug: '', sku: '', name_en: '', name_ar: '', short_desc_en: '', short_desc_ar: '', description_en: '', description_ar: '',
   ingredients_en: '', ingredients_ar: '', benefits_en: '', benefits_ar: '', how_to_use_en: '', how_to_use_ar: '', details_en: '', details_ar: '',
   skin_types: [] as string[], size_label: '', badge_en: '', badge_ar: '', price: 0, sale_price: null as number | null, stock: 0,
-  is_active: true, is_featured: false, is_best_seller: false, is_bundle: false, sort_order: 0, meta_title: '', meta_description: '',
+  is_active: true, is_featured: false, is_best_seller: false, is_bundle: false, sort_order: 0, meta_title: '', meta_description: '', meta_title_ar: '', meta_description_ar: '',
 };
 
 export default function ProductEdit() {
@@ -132,8 +132,10 @@ export default function ProductEdit() {
   ];
   const seo: FieldDef[] = [
     { key: 'slug', label: L('URL slug', 'رابط المنتج'), type: 'text', required: true, dir: 'ltr', help: `/product/${slugify(p.slug || '')}` },
-    { key: 'meta_title', label: L('SEO title', 'عنوان SEO'), type: 'text' },
-    { key: 'meta_description', label: L('SEO description', 'وصف SEO'), type: 'textarea' },
+    { key: 'meta_title', label: L('SEO title (English)', 'عنوان SEO (إنجليزي)'), type: 'text' },
+    { key: 'meta_title_ar', label: L('SEO title (Arabic)', 'عنوان SEO (عربي)'), type: 'text' },
+    { key: 'meta_description', label: L('SEO description (English)', 'وصف SEO (إنجليزي)'), type: 'textarea' },
+    { key: 'meta_description_ar', label: L('SEO description (Arabic)', 'وصف SEO (عربي)'), type: 'textarea' },
   ];
 
   return (

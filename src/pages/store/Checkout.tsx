@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Banknote, CreditCard, Loader2, Lock } from 'lucide-react';
 import { useI18n } from '@/lib/i18n';
+import { rememberPayLang } from '@/lib/langUrl';
 import { useCart } from '@/lib/cart';
 import { useStore } from '@/lib/store';
 import { money, pick } from '@/lib/format';
@@ -105,6 +106,7 @@ export default function Checkout() {
       if (data.payment_url) {
         // keep the idempotency key: re-submitting returns the same pending order with a fresh payment link
         localStorage.setItem('lgc_pending_payment', JSON.stringify({ number: data.order_number, token: data.access_token }));
+        rememberPayLang(lang);
         window.location.href = data.payment_url;
         return;
       }

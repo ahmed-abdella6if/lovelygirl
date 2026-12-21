@@ -3,6 +3,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Check, ChevronLeft, Heart, Loader2, Minus, Plus, Share2, ShieldCheck, Truck } from 'lucide-react';
 import { toast } from 'sonner';
+import { langPath } from '@/lib/langUrl';
 import { useI18n } from '@/lib/i18n';
 import { useCart, useWishlist } from '@/lib/cart';
 import { useStore } from '@/lib/store';
@@ -83,7 +84,7 @@ export default function ProductPage() {
     description: pick(p, 'short_desc', lang) || pick(p, 'description', lang),
     image: p.images.map((i) => (i.url.startsWith('/') ? origin + i.url : mediaUrl(i.url))),
     brand: { '@type': 'Brand', name: 'Lovely Girl' },
-    offers: { '@type': 'Offer', priceCurrency: 'EGP', price: price.toFixed(2), availability: stock > 0 ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock', url: `${origin}/product/${p.slug}` },
+    offers: { '@type': 'Offer', priceCurrency: 'EGP', price: price.toFixed(2), availability: stock > 0 ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock', url: origin + langPath(`/product/${p.slug}`, lang) },
     ...(reviews.length ? { aggregateRating: { '@type': 'AggregateRating', ratingValue: avg.toFixed(1), reviewCount: reviews.length } } : {}),
   };
 
@@ -95,7 +96,7 @@ export default function ProductPage() {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-6 md:px-8">
-      <Seo title={p.meta_title || name} description={p.meta_description || pick(p, 'short_desc', lang)} image={p.images[0] ? mediaUrl(p.images[0].url) : undefined} type="product" jsonLd={jsonLd} />
+      <Seo title={(lang === 'ar' ? p.meta_title_ar : p.meta_title) || name} description={(lang === 'ar' ? p.meta_description_ar : p.meta_description) || pick(p, 'short_desc', lang)} image={p.images[0] ? mediaUrl(p.images[0].url) : undefined} type="product" jsonLd={jsonLd} />
       <nav className="mb-6 flex items-center gap-1 text-sm text-ink-soft" aria-label="breadcrumb">
         <Link to="/shop" className="hover:text-brand">{t('nav.shop')}</Link><ChevronLeft className="h-4 w-4 ltr:rotate-180" /><span className="truncate text-ink">{name}</span>
       </nav>

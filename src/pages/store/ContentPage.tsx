@@ -26,7 +26,7 @@ export default function ContentPage({ slug: fixed }: { slug?: string }) {
         <Sparkle className="absolute end-12 bottom-10 h-10 w-10 animate-float text-cream/60" />
         <h1 className="font-display relative text-5xl font-extrabold md:text-6xl">{pick(page, 'title', lang)}</h1>
       </header>
-      <article className="prose-lgc mx-auto max-w-3xl px-4 py-8 text-lg" dangerouslySetInnerHTML={{ __html: miniMarkdown(pick(page, 'body', lang)) }} />
+      <article className="prose-lgc mx-auto max-w-3xl px-4 py-8 text-lg" dangerouslySetInnerHTML={{ __html: miniMarkdown(pick(page, 'body', lang), lang) }} />
       {slug === 'about' && <Newsletter />}
     </div>
   );

@@ -6,9 +6,9 @@
     <meta name="theme-color" content="#DB2429" />
     <link rel="icon" type="image/png" href="/brand/favicon-48.png" id="favicon" />
     <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png" />
-    <meta property="og:image" content="/brand/og.jpg" />
+    <meta data-fallback property="og:image" content="/brand/og.jpg" />
     <title>Lovely Girl</title>
-    <meta name="description" content="Toners, cleansers and moisturizers for the main-character glow. Delivered across Egypt." />
+    <meta data-fallback name="description" content="Toners, cleansers and moisturizers for the main-character glow. Delivered across Egypt." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -17,7 +17,8 @@
     />
     <script>
       try {
-        var l = localStorage.getItem('lgc_lang_pick') || 'en';
+        // same rule as src/lib/langUrl.ts: Arabic URL first, then the remembered choice
+        var l = /^\/ar(\/|$)/.test(location.pathname) ? 'ar' : localStorage.getItem('lgc_lang_pick') || 'en';
         document.documentElement.lang = l;
         document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr';
       } catch (e) {}

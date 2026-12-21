@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import type { Lang } from './types';
+import { initialLang, isAdminPath, readPick, savePick, syncUrl } from './langUrl';
 
 const en = {
   // nav
@@ -219,25 +220,31 @@ interface I18n {
 
 const Ctx = createContext<I18n>(null as unknown as I18n);
 
-// Only an explicit choice from the language switch is remembered; otherwise the store default
-// (Admin → Settings → Default language, English if unset) applies.
-const PICK_KEY = 'lgc_lang_pick';
-const readPick = (): Lang | null => {
-  try { const v = localStorage.getItem(PICK_KEY); return v === 'ar' || v === 'en' ? v : null; } catch { return null; }
-};
-
 export function I18nProvider({ children }: { children: ReactNode }) {
-  const [lang, setLangState] = useState<Lang>(() => readPick() || 'en');
+  const [lang, setLangState] = useState<Lang>(initialLang);
   useEffect(() => {
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
   }, [lang]);
+  // Back/forward can land on a URL of the other language: keep the current one.
+  // Capture phase, so the URL is corrected before the router reads it.
+  useEffect(() => {
+    const on = () => syncUrl(lang);
+    window.addEventListener('popstate', on, true);
+    return () => window.removeEventListener('popstate', on, true);
+  }, [lang]);
   const setLang = useCallback((l: Lang) => {
-    try { localStorage.setItem(PICK_KEY, l); } catch { /* ignore */ }
+    savePick(l);
+    syncUrl(l);
     setLangState(l);
   }, []);
+  // Store default (Admin → Settings). English URLs stay English for search engines, so an Arabic
+  // default only applies to the bare home page and the admin.
   const setDefaultLang = useCallback((l: Lang) => {
-    if (!readPick() && (l === 'ar' || l === 'en')) setLangState(l);
+    const p = window.location.pathname;
+    if (readPick() || l !== 'ar' || !(p === '/' || isAdminPath(p))) return;
+    syncUrl(l);
+    setLangState(l);
   }, []);
   const t = useCallback((k: string, vars?: Record<string, string | number>) => {
     let s = (dict[lang] as Record<string, string>)[k] ?? (en as Record<string, string>)[k] ?? k;

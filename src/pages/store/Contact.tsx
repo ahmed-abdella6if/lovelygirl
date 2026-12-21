@@ -27,7 +27,7 @@ export default function Contact() {
       <div className="mb-10 text-center">
         <HeartShape className="mx-auto mb-4 h-12 w-12 text-brand" />
         <h1 className="font-display text-5xl font-extrabold md:text-6xl">{t('contact.title')}</h1>
-        {page && <div className="prose-lgc mx-auto mt-4 max-w-xl text-lg" dangerouslySetInnerHTML={{ __html: miniMarkdown(pick(page, 'body', lang)) }} />}
+        {page && <div className="prose-lgc mx-auto mt-4 max-w-xl text-lg" dangerouslySetInnerHTML={{ __html: miniMarkdown(pick(page, 'body', lang), lang) }} />}
       </div>
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {cards.map((x, i) => {

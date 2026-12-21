@@ -28,6 +28,7 @@ export interface Product {
   is_active: boolean; is_featured: boolean; is_best_seller: boolean; is_bundle?: boolean;
   sort_order: number; sales_count: number; created_at: string;
   meta_title: string | null; meta_description: string | null;
+  meta_title_ar?: string | null; meta_description_ar?: string | null;
   product_images?: ProductImage[];
   product_variants?: Variant[];
   product_categories?: { category_id: string }[];

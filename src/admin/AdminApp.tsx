@@ -9,6 +9,7 @@ import {
 import { supabase } from '@/lib/supabase';
 import { useI18n } from '@/lib/i18n';
 import { AdminCtx, can, Forbidden, type Role } from './ui';
+import { OrderSoundButton, useOrderAlerts } from './OrderAlerts';
 import Dashboard from './pages/Dashboard';
 import Orders from './pages/Orders';
 import OrderDetail from './pages/OrderDetail';
@@ -63,6 +64,7 @@ function Shell({ role, email, children }: { role: Role; email: string; children:
   const { t, lang, setLang } = useI18n();
   const [open, setOpen] = useState(false);
   const loc = useLocation();
+  const alerts = useOrderAlerts(can(role, 'orders'));
   useEffect(() => setOpen(false), [loc.pathname]);
   const groups: { label?: string; items: { to: string; label: string; icon: any; area?: Parameters<typeof can>[1] }[] }[] = [
     { items: [{ to: '/admin', label: t('a.dashboard'), icon: LayoutDashboard }] },
@@ -115,6 +117,7 @@ function Shell({ role, email, children }: { role: Role; email: string; children:
       <div className="flex-1 overflow-y-auto pb-4">{nav}</div>
       <div className="space-y-1 border-t border-slate-200 pt-3">
         <p className="truncate px-3 text-xs text-slate-500" title={email}>{email} · <span className="font-semibold capitalize">{role}</span></p>
+        {can(role, 'orders') && <OrderSoundButton {...alerts} />}
         <button onClick={() => setLang(lang === 'ar' ? 'en' : 'ar')} className="w-full rounded-xl px-3 py-2 text-start text-sm text-slate-600 hover:bg-slate-100">{lang === 'ar' ? 'English' : 'العربية'}</button>
         <a href="/" target="_blank" className="flex items-center gap-2 rounded-xl px-3 py-2 text-sm text-slate-600 hover:bg-slate-100"><ExternalLink className="h-4 w-4" />{t('a.viewStore')}</a>
         <button onClick={() => supabase.auth.signOut()} className="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-sm text-red-600 hover:bg-red-50"><LogOut className="h-4 w-4" />{t('a.signOut')}</button>

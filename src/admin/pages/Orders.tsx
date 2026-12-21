@@ -6,6 +6,7 @@ import { useI18n } from '@/lib/i18n';
 import { date, money, waLink } from '@/lib/format';
 import { ORDER_STATUSES, PAYMENT_STATUSES } from '@/lib/types';
 import { Badge, PageHeader, STATUS_TONE, useL } from '../ui';
+import { NEW_ORDER_EVENT } from '../OrderAlerts';
 import { SocialIcon } from '@/components/store/ui';
 
 const PAGE = 25;
@@ -42,12 +43,19 @@ export default function Orders() {
   }, [qApplied, status, pay, method, from, to]);
 
   useEffect(() => { setPage(0); }, [qApplied, status, pay, method, from, to]);
+  // a new order refreshes the list in place
+  const [tick, setTick] = useState(0);
   useEffect(() => {
-    setRows(null);
+    const on = () => setTick((n) => n + 1);
+    window.addEventListener(NEW_ORDER_EVENT, on);
+    return () => window.removeEventListener(NEW_ORDER_EVENT, on);
+  }, []);
+  useEffect(() => { setRows(null); }, [build, page]);
+  useEffect(() => {
     build('id,order_number,customer_name,phone,created_at,total,shipping_fee,payment_method,payment_status,status,order_items(product_name_en,product_name_ar,quantity)', { count: 'exact' })
       .range(page * PAGE, page * PAGE + PAGE - 1)
       .then(({ data, count: c }: any) => { setRows(data ?? []); setCount(c ?? 0); });
-  }, [build, page]);
+  }, [build, page, tick]);
 
   const exportCsv = async () => {
     const { data } = await build('order_number,created_at,customer_name,phone,governorate_name,area_name,address,subtotal,promo_discount,coupon_code,coupon_discount,shipping_fee,total,payment_method,payment_status,status').limit(5000);

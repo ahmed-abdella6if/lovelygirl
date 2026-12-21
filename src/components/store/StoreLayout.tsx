@@ -110,7 +110,7 @@ function LangLink({ className, children }: { className: string; children: ReactN
 
 function Header() {
   const { t, lang } = useI18n();
-  const { settings } = useStore();
+  const { settings, categories } = useStore();
   const { count, setDrawerOpen, bump } = useCart();
   const { ids } = useWishlist();
   const [menu, setMenu] = useState(false);
@@ -126,9 +126,12 @@ function Header() {
   const links = [
     { to: '/', label: t('nav.home'), end: true },
     { to: '/shop', label: t('nav.shop') },
+    ...(categories.some((c) => c.slug === 'bundles') ? [{ to: '/shop/bundles', label: t('nav.bundles') }] : []),
     { to: '/about', label: t('nav.about') },
     { to: '/contact', label: t('nav.contact') },
   ];
+  // /shop also matches /shop/bundles, which has its own link
+  const shadowed = (to: string) => to === '/shop' && loc.pathname.startsWith('/shop/bundles');
   const logo = settings.general?.logo_url || '/brand/logo.webp';
   const name = pick(settings.general, 'store_name', lang) || 'Lovely Girl';
   const iconBtn = 'relative grid h-11 w-11 place-items-center rounded-full transition hover:bg-blush';
@@ -144,7 +147,7 @@ function Header() {
           <nav className="mx-auto hidden items-center gap-1 md:flex">
             {links.map((l) => (
               <NavLink key={l.to} to={l.to} end={l.end}
-                className={({ isActive }) => `rounded-full px-4 py-2 text-[15px] font-semibold transition ${isActive ? 'bg-ink text-cream' : 'hover:bg-blush'}`}>
+                className={({ isActive }) => `whitespace-nowrap rounded-full px-2.5 py-2 text-[15px] font-semibold transition lg:px-4 ${isActive && !shadowed(l.to) ? 'bg-ink text-cream' : 'hover:bg-blush'}`}>
                 {l.label}
               </NavLink>
             ))}
@@ -184,7 +187,7 @@ function Header() {
               <nav className="flex flex-col gap-1">
                 {[...links, { to: '/faq', label: t('nav.faq') }, { to: '/track', label: t('nav.account') }, { to: '/wishlist', label: t('nav.wishlist') }].map((l) => (
                   <NavLink key={l.to} to={l.to} end={(l as any).end}
-                    className={({ isActive }) => `font-display rounded-2xl px-4 py-3 text-2xl font-extrabold ${isActive ? 'bg-brand text-cream' : ''}`}>
+                    className={({ isActive }) => `font-display rounded-2xl px-4 py-3 text-2xl font-extrabold ${isActive && !shadowed(l.to) ? 'bg-brand text-cream' : ''}`}>
                     {l.label}
                   </NavLink>
                 ))}

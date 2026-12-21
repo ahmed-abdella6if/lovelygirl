@@ -5,6 +5,7 @@ import { toast } from 'sonner';
 import { mediaUrl, supabase } from '@/lib/supabase';
 import { useI18n } from '@/lib/i18n';
 import { money, pick, slugify } from '@/lib/format';
+import { uploadImage } from '../uploadImage';
 import { FormGrid, PageHeader, Toggle, useL, type FieldDef } from '../ui';
 
 const SKIN = ['all', 'dry', 'oily', 'combination', 'sensitive', 'normal', 'acne', 'mature'];
@@ -56,12 +57,7 @@ export default function ProductEdit() {
     setUploading(true);
     const added: any[] = [];
     for (const file of Array.from(files)) {
-      if (file.size > 5 * 1024 * 1024) { toast.error(`${file.name}: max 5 MB`); continue; }
-      const ext = (file.name.split('.').pop() || 'jpg').toLowerCase().replace(/[^a-z0-9]/g, '');
-      const path = `products/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
-      const { error } = await supabase.storage.from('media').upload(path, file, { cacheControl: '31536000', contentType: file.type });
-      if (error) { toast.error(error.message); continue; }
-      added.push({ url: supabase.storage.from('media').getPublicUrl(path).data.publicUrl, alt_en: '', alt_ar: '' });
+      try { added.push({ url: await uploadImage(file, 'products', lang), alt_en: '', alt_ar: '' }); } catch (e) { toast.error((e as Error).message); }
     }
     setImages((x) => [...x, ...added]);
     setUploading(false);

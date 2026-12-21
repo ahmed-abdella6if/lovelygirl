@@ -18,7 +18,7 @@ function Sections() {
   const load = useCallback(async () => { const { data } = await supabase.from('homepage_sections').select('*').order('sort_order'); setRows(data ?? []); }, []);
   useEffect(() => { load(); }, [load]);
   const names: Record<string, string> = {
-    hero: L('Hero', 'الواجهة الرئيسية'), categories: L('Featured categories', 'الأقسام'), best_sellers: L('Best sellers / featured', 'الأكثر مبيعًا / المميز'),
+    hero: L('Hero', 'الواجهة الرئيسية'), categories: L('Featured categories', 'الأقسام'), bundles: L('Bundles', 'الباندلز'), best_sellers: L('Best sellers / featured', 'الأكثر مبيعًا / المميز'),
     brand_intro: L('Brand introduction', 'تعريف البراند'), promo_banner: L('Promotional banners', 'البانرات الإعلانية'), why_us: L('Why choose us', 'ليه تختارينا'),
     reviews: L('Customer reviews', 'آراء العملاء'), instagram: 'Instagram', newsletter: L('Newsletter', 'النشرة البريدية'),
   };
@@ -49,6 +49,7 @@ function Sections() {
       { key: 'image_desktop', label: L('Desktop image (square)', 'صورة الكمبيوتر (مربعة)'), type: 'image' },
       { key: 'image_mobile', label: L('Mobile image (portrait)', 'صورة الموبايل (طولية)'), type: 'image' },
     ];
+    if (key === 'bundles') return [{ key: 'sticker', label: L('Rotating sticker text', 'نص الستيكر اللي بيلف'), type: 'bi' }];
     if (key === 'best_sellers') return [
       { key: 'source', label: L('Show', 'اعرضي'), type: 'select', options: [{ value: 'best_sellers', label: L('Products marked best seller', 'المنتجات المعلّمة الأكثر مبيعًا') }, { value: 'featured', label: L('Products marked featured', 'المنتجات المميزة') }] },
       { key: 'limit', label: L('How many', 'العدد'), type: 'number' },
@@ -112,6 +113,7 @@ function Sections() {
                 <button type="button" className="a-btn-ghost" onClick={() => setC('items', [...(edit.content.items || []), { icon: 'sparkles', title_en: '', title_ar: '', text_en: '', text_ar: '' }])}><Plus className="h-4 w-4" />{t('a.add')}</button>
               </div>
             )}
+            {edit.key === 'bundles' && <p className="rounded-xl bg-slate-50 p-3 text-sm text-slate-600">{L('Shows your active bundles automatically (up to 3). Edit them in Products.', 'بيعرض الباندلز المفعّلة لوحده (لحد ٣). عدّليها من صفحة المنتجات.')}</p>}
             {edit.key === 'promo_banner' && <p className="rounded-xl bg-slate-50 p-3 text-sm text-slate-600">{L('Banners are managed in the "Promotional banners" list below.', 'البانرات بتتعدل من قائمة "البانرات الإعلانية" تحت.')}</p>}
             {edit.key === 'instagram' && <p className="rounded-xl bg-slate-50 p-3 text-sm text-slate-600">{L('Images are managed in the "Instagram gallery" list below; the profile link comes from Social & contact.', 'الصور من قائمة "معرض إنستجرام" تحت، ورابط الحساب من صفحة التواصل والسوشيال.')}</p>}
             <div className="flex justify-end gap-2"><button type="button" className="a-btn-ghost" onClick={() => setEdit(null)}>{t('a.cancel')}</button><button className="a-btn-primary">{t('a.save')}</button></div>

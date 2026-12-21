@@ -4,11 +4,11 @@ import { initialLang, isAdminPath, readPick, savePick, syncUrl } from './langUrl
 
 const en = {
   // nav
-  'nav.home': 'Home', 'nav.shop': 'Shop', 'nav.about': 'About us', 'nav.contact': 'Contact', 'nav.faq': 'FAQ',
+  'nav.home': 'Home', 'nav.shop': 'Shop', 'nav.bundles': 'Bundles', 'nav.about': 'About us', 'nav.contact': 'Contact', 'nav.faq': 'FAQ',
   'nav.search': 'Search', 'nav.account': 'Track order', 'nav.cart': 'Cart', 'nav.wishlist': 'Wishlist', 'nav.menu': 'Menu',
   'nav.close': 'Close', 'lang.switch': 'عربي',
   // common
-  'common.shopNow': 'Shop now', 'common.viewAll': 'View all', 'common.addToCart': 'Add to cart', 'common.added': 'Added to your bag ✿',
+  'common.shopNow': 'Shop now', 'common.viewAll': 'View all', 'common.addToCart': 'Add to cart', 'common.viewDetails': 'See details', 'common.added': 'Added to your bag ✿',
   'common.buyNow': 'Buy now', 'common.outOfStock': 'Sold out', 'common.inStock': 'In stock', 'common.lowStock': 'Only {n} left',
   'common.off': '{n}% off', 'common.loading': 'Loading…', 'common.error': 'Something went wrong. Please try again.',
   'common.retry': 'Try again', 'common.back': 'Back', 'common.save': 'Save', 'common.cancel': 'Cancel', 'common.quantity': 'Quantity',
@@ -113,10 +113,10 @@ const en = {
 type Key = keyof typeof en;
 
 const ar: Record<Key, string> = {
-  'nav.home': 'الرئيسية', 'nav.shop': 'المتجر', 'nav.about': 'عنّا', 'nav.contact': 'تواصلي معانا', 'nav.faq': 'الأسئلة الشائعة',
+  'nav.home': 'الرئيسية', 'nav.shop': 'المتجر', 'nav.bundles': 'الباندلز', 'nav.about': 'عنّا', 'nav.contact': 'تواصلي معانا', 'nav.faq': 'الأسئلة الشائعة',
   'nav.search': 'بحث', 'nav.account': 'تتبعي طلبك', 'nav.cart': 'الشنطة', 'nav.wishlist': 'المفضلة', 'nav.menu': 'القائمة',
   'nav.close': 'إغلاق', 'lang.switch': 'EN',
-  'common.shopNow': 'تسوّقي دلوقتي', 'common.viewAll': 'شوفي الكل', 'common.addToCart': 'ضيفي للشنطة', 'common.added': 'اتضاف لشنطتك ✿',
+  'common.shopNow': 'تسوّقي دلوقتي', 'common.viewAll': 'شوفي الكل', 'common.addToCart': 'ضيفي للشنطة', 'common.viewDetails': 'شوفي التفاصيل', 'common.added': 'اتضاف لشنطتك ✿',
   'common.buyNow': 'اشتري دلوقتي', 'common.outOfStock': 'خلصت', 'common.inStock': 'متوفر', 'common.lowStock': 'فاضل {n} بس',
   'common.off': 'خصم {n}٪', 'common.loading': 'بيحمّل…', 'common.error': 'حصلت مشكلة. جربي تاني.',
   'common.retry': 'جربي تاني', 'common.back': 'رجوع', 'common.save': 'حفظ', 'common.cancel': 'إلغاء', 'common.quantity': 'الكمية',

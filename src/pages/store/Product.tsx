@@ -101,9 +101,10 @@ export default function ProductPage() {
         <Link to="/shop" className="hover:text-brand">{t('nav.shop')}</Link><ChevronLeft className="h-4 w-4 ltr:rotate-180" /><span className="truncate text-ink">{name}</span>
       </nav>
 
-      <div className="grid gap-10 md:grid-cols-2 lg:gap-16">
+      {/* min-w-0: lets the tab and thumbnail rows scroll instead of stretching the page on phones */}
+      <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:gap-16">
         {/* gallery */}
-        <div className="md:sticky md:top-24 md:self-start">
+        <div className="min-w-0 md:sticky md:top-24 md:self-start">
           <div className="relative overflow-hidden rounded-[2rem] border-2 border-ink bg-blush">
             <AnimatePresence mode="wait">
               <motion.img key={img} src={mediaUrl(p.images[img]?.url)} alt={pick(p.images[img], 'alt', lang) || name}
@@ -125,7 +126,7 @@ export default function ProductPage() {
         </div>
 
         {/* info */}
-        <div>
+        <div className="min-w-0">
           {pick(p, 'badge', lang) && <span className="chip mb-4 border-ink bg-cream text-brand"><Sparkle className="h-3 w-3" />{pick(p, 'badge', lang)}</span>}
           <h1 className="font-display text-4xl font-extrabold leading-tight md:text-5xl">{name}</h1>
           {reviews.length > 0 && (

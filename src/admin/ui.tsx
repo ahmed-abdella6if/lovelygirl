@@ -5,6 +5,7 @@ import { toast } from 'sonner';
 import type { Session } from '@supabase/supabase-js';
 import { mediaUrl, supabase } from '@/lib/supabase';
 import { useI18n } from '@/lib/i18n';
+import { uploadImage } from './uploadImage';
 
 // ---------- auth context ----------
 export type Role = 'owner' | 'admin' | 'editor' | 'support';
@@ -100,18 +101,12 @@ export function Modal({ open, onClose, title, children, wide }: { open: boolean;
 }
 
 export function ImageUpload({ value, onChange, folder = 'uploads', compact }: { value?: string | null; onChange: (url: string) => void; folder?: string; compact?: boolean }) {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const ref = useRef<HTMLInputElement>(null);
   const [busy, setBusy] = useState(false);
   const upload = async (file: File) => {
-    if (file.size > 5 * 1024 * 1024) { toast.error('Max 5 MB'); return; }
     setBusy(true);
-    const ext = (file.name.split('.').pop() || 'jpg').toLowerCase().replace(/[^a-z0-9]/g, '');
-    const path = `${folder}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
-    const { error } = await supabase.storage.from('media').upload(path, file, { cacheControl: '31536000', contentType: file.type });
-    setBusy(false);
-    if (error) { toast.error(error.message); return; }
-    onChange(supabase.storage.from('media').getPublicUrl(path).data.publicUrl);
+    try { onChange(await uploadImage(file, folder, lang)); } catch (e) { toast.error((e as Error).message); } finally { setBusy(false); }
   };
   return (
     <div className="flex items-center gap-3">

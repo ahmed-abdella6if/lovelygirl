@@ -10,6 +10,7 @@ import { pick } from '@/lib/format';
 import { mediaUrl, supabase } from '@/lib/supabase';
 import type { HomeSection, PricedProduct, Review } from '@/lib/types';
 import { Seo } from '@/lib/seo';
+import BundleShowcase from '@/components/store/BundleShowcase';
 import ProductCard from '@/components/store/ProductCard';
 import { Flower, HeartShape, ProductCardSkeleton, Reveal, SectionHeading, SocialIcon, Sparkle, SpinSticker, Squiggle, Stars } from '@/components/store/ui';
 
@@ -293,6 +294,7 @@ export function Newsletter({ s }: { s?: HomeSection }) {
 const RENDER: Record<string, (s: HomeSection) => React.ReactNode> = {
   hero: (s) => <Hero s={s} />,
   categories: (s) => <Categories s={s} />,
+  bundles: (s) => <BundleShowcase s={s} />,
   best_sellers: (s) => <BestSellers s={s} />,
   brand_intro: (s) => <BrandIntro s={s} />,
   promo_banner: () => <PromoBanner />,

@@ -73,7 +73,7 @@ Then sign in at `/admin`. Add other staff from **Admin users** in the dashboard.
 | `VITE_SUPABASE_ANON_KEY` | publishable key from Supabase → Settings → API | yes (public) |
 | `SUPABASE_URL` | same URL | **no** |
 | `SUPABASE_SERVICE_ROLE_KEY` | service-role / secret key | **no** |
-| `SITE_URL` | your domain, e.g. `https://lovelygirlclub.com` | no |
+| `SITE_URL` | your domain, e.g. `https://www.lovelygirlclub.com` | no |
 | `RATE_LIMIT_SALT` | any long random string | no |
 | `PAYMOB_*` | see section 4 | no |
 

@@ -43,7 +43,7 @@ export async function createIntention(i: IntentionInput) {
   const [first, ...rest] = i.customer.name.trim().split(/\s+/);
   const last = rest.join(' ') || first;
   const phone = i.customer.phone.startsWith('0') ? `+2${i.customer.phone}` : i.customer.phone;
-  const email = i.customer.email || `orders+${i.orderNumber.toLowerCase()}@lovelygirl.club`;
+  const email = i.customer.email || `orders+${i.orderNumber.toLowerCase()}@lovelygirlclub.com`;
   const payload = {
     amount: i.amountCents,
     currency: 'EGP',
